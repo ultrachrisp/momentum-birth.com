@@ -6,7 +6,6 @@ export default defineNuxtConfig({
     "@nuxt/hints",
     "@nuxt/image",
     "@nuxt/test-utils",
-    "@nuxt/ui",
   ],
   devtools: { enabled: true },
   compatibilityDate: "2025-07-15",
