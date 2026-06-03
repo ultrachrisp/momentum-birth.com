@@ -5,10 +5,16 @@
 }
 
 html {
-    /* font-size: 62.5%; /\* 10px *\/ */
-    font-size: 16px;
+    font-size: 62.5%; /* 10px */
+    /* font-size: 16px; */
 }
 
 body {
     background: hsl(38 27 84);
+}
+
+@media (min-width: 120rem) {
+    body {
+        max-width: 80.1rem;
+    }
 }
