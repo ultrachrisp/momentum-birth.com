@@ -6,9 +6,18 @@ export default defineNuxtConfig({
     "@nuxt/hints",
     "@nuxt/image",
     "@nuxt/test-utils",
+    "@nuxtjs/google-fonts",
   ],
   devtools: { enabled: true },
   compatibilityDate: "2025-07-15",
+  googleFonts: {
+    families: {
+      Dosis: {
+        wght: "200..800",
+      },
+    },
+    preload: true,
+  },
   css: ["~/assets/css/main.css"],
   eslint: {
     config: {
