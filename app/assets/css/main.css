@@ -14,9 +14,10 @@
     --color-brand-secondary: rgb(188, 128, 52);
     --color-brand-tertiary: rgb(140, 122, 107);
 
-    --color-background: hsl(36, 33%, 84%);
     --color-background-mid: hsl(36, 33%, 86%);
     --color-background-large: hsl(36, 33%, 88%);
+
+    --color-background: hsl(36, 33%, 84%);
 }
 
 html {
@@ -33,9 +34,35 @@ body {
     color: #666;
 }
 
+.top {
+    margin-top: 1.2rem;
+}
+
 h1 {
     font-size: 4rem;
+    line-height: 4.2rem;
     font-weight: 400;
+    margin-bottom: 2rem;
+}
+
+section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+section > div {
+    padding: 1rem 2rem;
+    border-radius: 5rem 5rem 0 0;
+    width: clamp(320px, 100vw - 2.4rem, 1200px);
+}
+
+.container {
+    background-image: linear-gradient(
+        to bottom,
+        var(--color-brand-primary-fade),
+        var(--color-brand-primary)
+    );
 }
 
 .hero {
@@ -44,16 +71,20 @@ h1 {
     align-items: center;
 }
 
-.container {
-    height: 400px;
-    border-radius: 5rem 5rem 0 0;
-    margin-top: 1.2rem;
-    background-image: linear-gradient(
-        to bottom,
-        var(--color-brand-primary-fade),
-        var(--color-brand-primary)
-    );
-    width: clamp(320px, 100vw - 2.4rem, 1200px);
+.hero > div {
+    flex: 1;
+}
+
+.frame {
+    border-radius: 50% 50% 0 0;
+    border: 3px solid var(--color-brand-secondary);
+    padding: 7px;
+}
+
+.hero img {
+    border-radius: 50% 50% 0 0;
+    border: 3px solid var(--color-brand-secondary);
+    box-shadow: 2px 2px 10px grey;
 }
 
 @media only screen and (min-width: 810px) {

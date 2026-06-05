@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="top">
     <AppHeader />
     <div>Getting a rounded container</div>
   </div>

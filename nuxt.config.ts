@@ -29,4 +29,12 @@ export default defineNuxtConfig({
       },
     },
   },
+  app: {
+    head: {
+      title: "Momentum Birth",
+      htmlAttrs: {
+        lang: "en",
+      },
+    },
+  },
 });
