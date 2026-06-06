@@ -10,12 +10,7 @@
 				</p>
 			</div>
 			<div>
-				<div class="frame">
-					<img
-						alt="Tiffany"
-						src="~/assets/img/profile.jpg"
-					>
-				</div>
+				<ImageWithFrame />
 			</div>
 		</div>
 	</section>
@@ -53,19 +48,6 @@ section>div {
   >div {
     flex: 1;
   }
-
-  img {
-    border-radius: 50% 50% 0 0;
-    border: 3px solid var(--color-brand-secondary);
-    box-shadow: 0px 5px 10px grey;
-    width: clamp(var(--min-width), 60vw, 75vw);
-  }
-}
-
-.frame {
-  border-radius: 50% 50% 0 0;
-  border: 3px solid var(--color-brand-secondary);
-  padding: 7px;
 }
 
 @media only screen and (min-width: 810px) {

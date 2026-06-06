@@ -18,6 +18,9 @@ export default defineNuxtConfig({
 		},
 	},
 	css: ["~/assets/css/main.css"],
+	features: {
+		inlineStyles: false,
+	},
 	compatibilityDate: "2025-07-15",
 	eslint: {
 		config: {
@@ -36,5 +39,10 @@ export default defineNuxtConfig({
 			},
 		},
 		preload: true,
+	},
+	image: {
+		dir: "assets/img",
+		quality: 80,
+		format: ["webp"],
 	},
 });
