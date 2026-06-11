@@ -9,8 +9,13 @@
 					of life.
 				</p>
 			</div>
-			<div>
-				<ImageWithFrame />
+			<div class="logo">
+				<img
+					src="/assets/img/logo.svg"
+					alt=""
+					width="400"
+					height="400"
+				>
 			</div>
 		</div>
 	</section>
@@ -18,41 +23,51 @@
 
 <style scoped>
 h1 {
-  font-size: 4rem;
-  line-height: 4.2rem;
-  font-weight: 400;
-  margin-bottom: 2rem;
+    font-size: 4rem;
+    line-height: 4.2rem;
+    font-weight: 400;
+    margin-bottom: 2rem;
 }
 
 section {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 section>div {
-  padding: 1rem 2rem;
-  border-radius: 5rem 5rem 0 0;
-  width: clamp(320px, 100vw - 2.4rem, 1200px);
+    padding: 1rem 2rem;
+    border-radius: 5rem 5rem 0 0;
+    width: clamp(320px, 100vw - 2.4rem, 1200px);
 }
 
 .container {
-  background-image: linear-gradient(to bottom,
-      var(--color-brand-primary-fade),
-      var(--color-brand-primary));
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
+    background-image: linear-gradient(to bottom,
+            var(--color-brand-primary-fade),
+            var(--color-brand-primary));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
 
-  >div {
-    flex: 1;
-  }
+    >div {
+        flex: 1;
+    }
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+        filter: drop-shadow(0px 5px 10px rgba(0, 0, 0, 0.4));
+    }
 }
 
 @media only screen and (min-width: 810px) {
-  .container {
-    flex-direction: row;
-  }
+    .container {
+        flex-direction: row;
+    }
 }
 </style>

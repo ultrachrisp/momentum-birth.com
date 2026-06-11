@@ -11,17 +11,16 @@
 
 <style>
 .frame {
-
-    border-radius: 400px 400px 8px 8px;
-    border: 3px solid var(--color-brand-secondary);
-    padding: 10px;
-
+  border-radius: 400px 400px 8px 8px;
+  border: 3px solid var(--color-brand-secondary);
+  padding: 10px;
+  corner-shape: round;
 }
 
 .frame-img {
-    corner-shape: inherit;
-    border: inherit;
-    border-radius: inherit;
-    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.4);
+  corner-shape: inherit;
+  border: inherit;
+  border-radius: inherit;
+  box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.4);
 }
 </style>
