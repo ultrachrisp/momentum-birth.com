@@ -1,7 +1,11 @@
+<script setup lang="ts">
+const { src } = defineProps<{ src: string }>();
+</script>
+
 <template>
 	<div class="frame">
 		<NuxtImg
-			src="/profile.jpg"
+			:src
 			alt="Tiffany"
 			class="frame-img"
 			fit="cover"
