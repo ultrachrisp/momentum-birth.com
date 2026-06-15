@@ -20,6 +20,8 @@
     --color-background: hsl(36, 33%, 84%);
     --color-about: hsl(27, 13%, 48%);
 
+    --color-icon-background: hsl(353, 48%, 38%);
+
     --min-width: 320px;
 }
 

@@ -61,73 +61,69 @@
 </template>
 
 <style scoped>
-.about {
-  background-color: var(--color-about);
-  border-radius: 5rem;
-  color: white;
-  padding-left: 2rem;
-  border-color: antiquewhite;
-}
+/* .about { */
+/* 	background-color: var(--color-about); */
+/* 	border-radius: 5rem; */
+/* 	color: white; */
+/* 	padding-left: 2rem; */
+/* 	border-color: antiquewhite; */
+/* } */
 
 .sec {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .wrap {
-  border: 1px green solid;
-  width: clamp(320px, 100vw - 2.4rem, 1200px);
-  display: flex;
-  flex-direction: column;
-  /* padding: 1rem; */
-  background-color: brown;
-  gap: 3rem;
+    width: clamp(320px, 100vw - 2.4rem, 1200px);
+    display: flex;
+    flex-direction: column;
+    /* padding: 1rem; */
+    background-color: brown;
+    gap: 3rem;
 }
 
 .img {
-  border: 1px blue solid;
-  padding: 2rem;
+    padding: 2rem;
 
-  flex: 1;
-  overflow: visible;
-  position: inherit;
+    flex: 1;
+    overflow: visible;
+    position: inherit;
 
-  .img-wrap {
-    position: initial;
-    margin: 0 auto;
-    inset: 0;
-  }
+    .img-wrap {
+        position: initial;
+        margin: 0 auto;
+        inset: 0;
+    }
 }
 
 .txt {
-  border: 1px yellow solid;
-  padding: 2rem;
-  flex: 1;
-  color: white;
+    padding: 2rem;
+    flex: 1;
+    color: white;
 }
 
 @media only screen and (min-width: 810px) {
-  .wrap {
-    flex-direction: row;
-  }
+    .wrap {
+        flex-direction: row;
+    }
 }
 
 @media only screen and (min-width: 1200px) {
-  .img {
-    border: 1px blue solid;
-    padding: 2rem;
+    .img {
+        padding: 2rem;
 
-    flex: 1 1 auto;
-    overflow: visible;
-    position: relative;
+        flex: 1 1 auto;
+        overflow: visible;
+        position: relative;
 
-    .img-wrap {
-      position: absolute;
-      margin: 0 auto;
-      inset: -50px;
-      width: 80%;
+        .img-wrap {
+            position: absolute;
+            margin: 0 auto;
+            inset: -50px;
+            width: 80%;
+        }
     }
-  }
 }
 </style>
