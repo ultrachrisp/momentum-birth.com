@@ -1,5 +1,6 @@
 {
-  "name": "momentum-birth-rebirth-com",
+  "name": "momentum-rebirth-com",
+  "author": "Chris Pyke",
   "type": "module",
   "private": true,
   "scripts": {
