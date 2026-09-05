@@ -23,15 +23,14 @@ const props = defineProps<{
 		:aria-labelledby="`service-title-${props.service.id}`"
 	>
 		<div class="card-media">
-			<NuxtImg
+			<img
 				:src="props.service.imageSrc"
 				:alt="props.service.imageAlt"
 				width="600"
 				height="420"
 				class="service-img"
-				fit="cover"
 				loading="lazy"
-			/>
+			>
 			<span class="card-badge">{{ props.service.tag }}</span>
 		</div>
 

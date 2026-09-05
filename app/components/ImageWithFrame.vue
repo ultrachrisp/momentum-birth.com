@@ -16,14 +16,14 @@ withDefaults(defineProps<Props>(), {
 <template>
 	<div class="frame-outer">
 		<div class="frame-inner">
-			<NuxtImg
+			<img
 				:src="src"
 				:alt="alt"
 				:width="width"
 				:height="height"
 				class="frame-img"
-				fit="cover"
-			/>
+				loading="eager"
+			>
 		</div>
 	</div>
 </template>

@@ -4,7 +4,6 @@ export default defineNuxtConfig({
 		"@nuxt/a11y",
 		"@nuxt/eslint",
 		"@nuxt/hints",
-		"@nuxt/image",
 		"@nuxt/test-utils",
 		"@nuxtjs/google-fonts",
 	],
@@ -33,6 +32,18 @@ export default defineNuxtConfig({
 		inlineStyles: false,
 	},
 	compatibilityDate: "2025-07-15",
+	nitro: {
+		prerender: {
+			crawlLinks: true,
+			routes: ["/"],
+		},
+		hooks: {
+			"prerender:init": async (nitro) => {
+				const { copyPublicAssets } = await import("nitropack");
+				await copyPublicAssets(nitro);
+			},
+		},
+	},
 	eslint: {
 		config: {
 			stylistic: {
@@ -58,10 +69,5 @@ export default defineNuxtConfig({
 		},
 		preload: true,
 		display: "swap",
-	},
-	image: {
-		dir: "assets/img",
-		quality: 85,
-		format: ["webp"],
 	},
 });

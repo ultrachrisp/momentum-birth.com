@@ -1,13 +1,5 @@
 <script setup lang="ts">
-const isMenuOpen = ref(false);
-
-const toggleMenu = () => {
-	isMenuOpen.value = !isMenuOpen.value;
-};
-
-const closeMenu = () => {
-	isMenuOpen.value = false;
-};
+// Clean progressive navigation component
 </script>
 
 <template>
@@ -16,10 +8,9 @@ const closeMenu = () => {
 		aria-label="Main Navigation"
 	>
 		<div class="nav-container container-page">
-			<NuxtLink
-				to="/"
+			<a
+				href="#"
 				class="nav-brand"
-				@click="closeMenu"
 			>
 				<img
 					src="/logo.svg"
@@ -29,7 +20,7 @@ const closeMenu = () => {
 					class="brand-logo"
 				>
 				<span class="brand-text">Momentum Birth</span>
-			</NuxtLink>
+			</a>
 
 			<!-- Desktop Links -->
 			<div class="nav-links">
@@ -55,46 +46,42 @@ const closeMenu = () => {
 					Book Consultation
 				</a>
 
-				<!-- Mobile toggle button -->
-				<button
-					class="mobile-toggle"
-					type="button"
-					:aria-expanded="isMenuOpen"
+				<!-- CSS-only mobile hamburger toggle (works 100% without JavaScript) -->
+				<input
+					id="nav-toggle"
+					type="checkbox"
+					class="nav-toggle-input"
 					aria-label="Toggle navigation menu"
-					@click="toggleMenu"
 				>
-					<span :class="['hamburger', { 'is-active': isMenuOpen }]" />
-				</button>
-			</div>
-		</div>
+				<label
+					for="nav-toggle"
+					class="mobile-toggle"
+				>
+					<span class="hamburger" />
+				</label>
 
-		<!-- Mobile Dropdown -->
-		<div
-			v-if="isMenuOpen"
-			class="mobile-menu"
-		>
-			<a
-				href="#about"
-				class="mobile-link"
-				@click="closeMenu"
-			>About</a>
-			<a
-				href="#what-i-offer"
-				class="mobile-link"
-				@click="closeMenu"
-			>What I Offer</a>
-			<a
-				href="#contact"
-				class="mobile-link"
-				@click="closeMenu"
-			>Contact</a>
-			<a
-				href="#contact"
-				class="btn-pill btn-primary mobile-cta"
-				@click="closeMenu"
-			>
-				Book Consultation
-			</a>
+				<!-- Mobile Dropdown (toggled via CSS :checked) -->
+				<div class="mobile-menu">
+					<a
+						href="#about"
+						class="mobile-link"
+					>About</a>
+					<a
+						href="#what-i-offer"
+						class="mobile-link"
+					>What I Offer</a>
+					<a
+						href="#contact"
+						class="mobile-link"
+					>Contact</a>
+					<a
+						href="#contact"
+						class="btn-pill btn-primary mobile-cta"
+					>
+						Book Consultation
+					</a>
+				</div>
+			</div>
 		</div>
 	</nav>
 </template>
@@ -116,6 +103,7 @@ const closeMenu = () => {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	position: relative;
 }
 
 .nav-brand {
@@ -170,14 +158,20 @@ const closeMenu = () => {
 	font-size: 0.875rem;
 }
 
+/* Hidden checkbox for zero-JS toggle */
+.nav-toggle-input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
 .mobile-toggle {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background: transparent;
-	border: none;
 	cursor: pointer;
 	padding: 0.5rem;
+	user-select: none;
 }
 
 .hamburger {
@@ -196,7 +190,7 @@ const closeMenu = () => {
 	width: 22px;
 	height: 2px;
 	background-color: var(--color-text-main);
-	transition: transform 0.2s ease;
+	transition: transform 0.2s ease, top 0.2s ease, bottom 0.2s ease;
 }
 
 .hamburger::before {
@@ -207,25 +201,35 @@ const closeMenu = () => {
 	bottom: -7px;
 }
 
-.hamburger.is-active {
-	background-color: transparent;
-}
-
-.hamburger.is-active::before {
-	transform: translateY(7px) rotate(45deg);
-}
-
-.hamburger.is-active::after {
-	transform: translateY(-7px) rotate(-45deg);
-}
-
+/* Pure CSS menu drawer */
 .mobile-menu {
-	display: flex;
+	display: none;
+	position: absolute;
+	top: calc(100% + 0.85rem);
+	left: calc(-1 * var(--site-padding));
+	right: calc(-1 * var(--site-padding));
 	flex-direction: column;
 	gap: 1.25rem;
 	padding: 1.5rem var(--site-padding);
 	background: var(--color-bg-card);
 	border-bottom: 1px solid var(--color-border-subtle);
+	box-shadow: var(--shadow-card);
+}
+
+.nav-toggle-input:checked ~ .mobile-menu {
+	display: flex;
+}
+
+.nav-toggle-input:checked + .mobile-toggle .hamburger {
+	background-color: transparent;
+}
+
+.nav-toggle-input:checked + .mobile-toggle .hamburger::before {
+	transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle-input:checked + .mobile-toggle .hamburger::after {
+	transform: translateY(-7px) rotate(-45deg);
 }
 
 .mobile-link {
@@ -247,7 +251,7 @@ const closeMenu = () => {
 		display: none;
 	}
 	.mobile-menu {
-		display: none;
+		display: none !important;
 	}
 }
 </style>
