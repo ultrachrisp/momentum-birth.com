@@ -11,10 +11,21 @@ export default defineNuxtConfig({
 	devtools: { enabled: true },
 	app: {
 		head: {
-			title: "Momentum Birth",
+			title: "Momentum Birth & Rebirth | Doula Care & Support",
 			htmlAttrs: {
 				lang: "en",
 			},
+			meta: [
+				{ charset: "utf-8" },
+				{ name: "viewport", content: "width=device-width, initial-scale=1" },
+				{
+					name: "description",
+					content: "Nurturing, empowering doula support in Amsterdam and the Netherlands. Guiding you through prenatal preparation, continuous labor support, and postpartum care.",
+				},
+			],
+			link: [
+				{ rel: "icon", type: "image/svg+xml", href: "/logo.svg" },
+			],
 		},
 	},
 	css: ["~/assets/css/main.css"],
@@ -34,15 +45,23 @@ export default defineNuxtConfig({
 	},
 	googleFonts: {
 		families: {
-			Dosis: {
+			"Lora": {
+				wght: [400, 500, 600, 700],
+				ital: [400, 500],
+			},
+			"Plus+Jakarta+Sans": {
+				wght: [400, 500, 600, 700],
+			},
+			"Dosis": {
 				wght: "200..800",
 			},
 		},
 		preload: true,
+		display: "swap",
 	},
 	image: {
 		dir: "assets/img",
-		quality: 80,
+		quality: 85,
 		format: ["webp"],
 	},
 });

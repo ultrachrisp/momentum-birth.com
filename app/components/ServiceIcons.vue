@@ -1,47 +1,43 @@
 <script setup lang="ts"></script>
 
 <template>
-	<div>
-		<section>
+	<section
+		class="pillars-section container-page"
+		aria-label="Core Doula Pillars"
+	>
+		<div class="pillars-grid">
 			<ServiceIcon
 				src="/pre-birth.svg"
-				alt="pre-birth icon"
-				title="Pre-birth"
-				description="Planning the birth as well as coaching"
+				alt="Pre-birth preparation icon"
+				title="Pre-Birth"
+				description="Birth mapping, education & compassionate coaching"
 			/>
 			<ServiceIcon
 				src="/birth.svg"
-				alt="birth icon"
-				title="Labor & delivery"
-				description="Continous preseces & supporting during the birth"
+				alt="Labor & delivery icon"
+				title="Labor & Delivery"
+				description="Continuous presence & physical comfort during birth"
 			/>
 			<ServiceIcon
 				src="/post-birth.svg"
-				alt="post-birth icon"
+				alt="Postpartum support icon"
 				title="Postpartum"
-				description="Check-ins & baby support"
+				description="Nurturing check-ins, recovery & newborn care"
 			/>
-		</section>
-	</div>
+		</div>
+	</section>
 </template>
 
 <style scoped>
-div {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 1em;
+.pillars-section {
+	margin-block: 2.5rem 3.5rem;
 }
 
-section {
-  display: flex;
-  justify-content: space-around;
-  width: clamp(320px, 100vw - 2.4rem, 1200px);
-  flex-wrap: wrap;
-  gap: 1em;
-}
-
-section>* {
-  flex: 1 0 auto;
+.pillars-grid {
+	display: flex;
+	justify-content: center;
+	align-items: stretch;
+	flex-wrap: wrap;
+	gap: 1.25rem;
 }
 </style>

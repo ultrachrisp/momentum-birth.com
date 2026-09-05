@@ -1,129 +1,156 @@
+<script setup lang="ts"></script>
+
 <template>
-	<section class="sec">
-		<div class="wrap">
-			<div class="img">
-				<div class="img-wrap">
-					<ImageWithFrame src="/profile.jpg" />
-				</div>
+	<section
+		id="about"
+		class="about-section container-page"
+		aria-labelledby="about-heading"
+	>
+		<div class="about-card">
+			<div class="about-image-col">
+				<ImageWithFrame
+					src="/profile.jpg"
+					alt="Portrait of your Doula"
+				/>
 			</div>
 
-			<div class="txt">
-				<p>
-					I’m passionate about supporting families and view childbirth as a
-					powerful rite of passage. Every woman deserves the companionship of
-					someone who can educate, empower, and nurture her during this
-					transformative time. There's nothing more extraordinary than the
-					moment a new life begins—and with it, a new mother or father is also
-					born. Welcoming a sibling into the family is equally precious, marking
-					another beautiful milestone.
-				</p>
-				<p>
-					As your doula, I'm dedicated to helping you prepare for your birth
-					journey, offering continuous emotional and physical support during
-					labor, and guiding you through the weeks that follow as you process
-					and decompress.
-				</p>
-				<p>
-					When I moved to the Netherlands from South Africa, COVID hit just two
-					months later. It made me reflect deeply on how I wanted to spend the
-					rest of my life. I’ve always been drawn to childbirth and women’s
-					health, initially considering a role as a Kraamzorg (postpartum
-					nurse). However, with my background in the healing arts—Shiatsu and
-					pregnancy massage—I was thrilled to discover Doula training in English
-					in Amsterdam, since my Dutch was not at the level that was needed to
-					take the Kraamzorg course.
-				</p>
-				<!-- <p> -->
-				<!--   I had a doula during my first birth in South Africa who kept me -->
-				<!--   grounded, cheered me on, and helped me find my voice. That experience -->
-				<!--   made me realize just how invaluable the presence of a doula can be. -->
-				<!--   We're trained not only in the physiology of birth but in how our -->
-				<!--   support directly impacts outcomes and satisfaction during this -->
-				<!--   life-changing event. -->
-				<!-- </p> -->
-				<!-- <p> -->
-				<!--   If you're looking for a certified doula (birth coach) to offer -->
-				<!--   personalized support tailored to your needs and preferences, I’d love -->
-				<!--   to help. Whether you’re a first-time mom, seeking a more positive -->
-				<!--   birth experience, navigating the Dutch maternity system as an expat, -->
-				<!--   or preparing to become a single parent, I’m here to walk alongside -->
-				<!--   you. -->
-				<!-- </p> -->
-				<!-- <p> -->
-				<!--   Let’s connect for a free 45-minute consultation. My mission is that -->
-				<!--   when you reflect back on your birth experience you felt empowered, -->
-				<!--   supported and heard so you can look back on your baby’s birthday with -->
-				<!--   pride and joy. -->
-				<!-- </p> -->
+			<div class="about-text-col">
+				<span class="eyebrow">About Your Doula</span>
+				<h2
+					id="about-heading"
+					class="about-title"
+				>
+					Holding Space for Your Transformation
+				</h2>
+
+				<div class="about-narrative">
+					<p>
+						I’m deeply passionate about supporting growing families and view childbirth as an extraordinary, sacred rite of passage. Every woman deserves the unwavering companionship of someone who can educate, empower, and nurture her during this transformative time.
+					</p>
+					<p>
+						When I moved to the Netherlands from South Africa, COVID hit just two months later. It sparked deep reflection on how I wanted to dedicate my life. Having always been drawn to maternal health and with a strong background in the healing arts—including Shiatsu and pregnancy massage—I pursued professional Doula training in English in Amsterdam.
+					</p>
+					<p>
+						I had a doula during my own first birth in South Africa who kept me grounded, cheered me on, and helped me find my voice. That life-changing experience showed me how pivotal continuous doula support is. Whether you’re a first-time parent, navigating the Dutch maternity care system as an expat, or preparing to welcome a sibling, I am here to walk alongside you with warmth, expertise, and calm.
+					</p>
+				</div>
+
+				<!-- Credentials & Pillars (Inspired by Framer Diplomas/Badges) -->
+				<div class="credentials-list">
+					<div class="credential-item">
+						<span class="credential-check">&check;</span>
+						<span>Certified Doula (Amsterdam)</span>
+					</div>
+					<div class="credential-item">
+						<span class="credential-check">&check;</span>
+						<span>Shiatsu &amp; Pregnancy Bodywork</span>
+					</div>
+					<div class="credential-item">
+						<span class="credential-check">&check;</span>
+						<span>Dutch Maternity Care Guide for Expats</span>
+					</div>
+					<div class="credential-item">
+						<span class="credential-check">&check;</span>
+						<span>Continuous Labor &amp; Postpartum Care</span>
+					</div>
+				</div>
+
+				<div class="about-actions">
+					<a
+						href="#contact"
+						class="btn-pill btn-primary"
+					>
+						Book My Free 45-Min Consultation
+					</a>
+				</div>
 			</div>
 		</div>
 	</section>
 </template>
 
 <style scoped>
-/* .about { */
-/* 	background-color: var(--color-about); */
-/* 	border-radius: 5rem; */
-/* 	color: white; */
-/* 	padding-left: 2rem; */
-/* 	border-color: antiquewhite; */
-/* } */
-
-.sec {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.about-section {
+	margin-block: 4rem;
 }
 
-.wrap {
-    width: clamp(320px, 100vw - 2.4rem, 1200px);
-    display: flex;
-    flex-direction: column;
-    /* padding: 1rem; */
-    background-color: brown;
-    gap: 3rem;
+.about-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 3.5rem;
+	background-color: var(--color-bg-card);
+	border: 1px solid var(--color-border-subtle);
+	border-radius: var(--radius-card);
+	padding: clamp(2rem, 5vw, 4rem);
+	box-shadow: var(--shadow-card);
 }
 
-.img {
-    padding: 2rem;
-
-    flex: 1;
-    overflow: visible;
-    position: inherit;
-
-    .img-wrap {
-        position: initial;
-        margin: 0 auto;
-        inset: 0;
-    }
+.about-image-col {
+	flex: 1;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
 }
 
-.txt {
-    padding: 2rem;
-    flex: 1;
-    color: white;
+.about-text-col {
+	flex: 1.25;
+	display: flex;
+	flex-direction: column;
 }
 
-@media only screen and (min-width: 810px) {
-    .wrap {
-        flex-direction: row;
-    }
+.about-title {
+	font-size: clamp(2rem, 3.5vw, 2.75rem);
+	line-height: 1.2;
+	font-weight: 500;
+	margin-bottom: 1.5rem;
 }
 
-@media only screen and (min-width: 1200px) {
-    .img {
-        padding: 2rem;
+.about-narrative {
+	font-size: 1.05rem;
+	line-height: 1.7;
+	color: var(--color-text-muted);
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	margin-bottom: 2rem;
+}
 
-        flex: 1 1 auto;
-        overflow: visible;
-        position: relative;
+.credentials-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 0.85rem;
+	margin-bottom: 2.25rem;
+}
 
-        .img-wrap {
-            position: absolute;
-            margin: 0 auto;
-            inset: -50px;
-            width: 80%;
-        }
-    }
+.credential-item {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-size: 0.925rem;
+	font-weight: 600;
+	color: var(--color-text-main);
+	background: var(--color-brand-sand-light);
+	border: 1px solid var(--color-border-subtle);
+	padding: 0.65rem 1rem;
+	border-radius: var(--radius-pill);
+}
+
+.credential-check {
+	color: var(--color-brand-plum);
+	font-weight: bold;
+	font-size: 1.1rem;
+}
+
+.about-actions {
+	display: flex;
+	align-items: center;
+}
+
+@media (min-width: 960px) {
+	.about-card {
+		flex-direction: row;
+		align-items: flex-start;
+	}
 }
 </style>
