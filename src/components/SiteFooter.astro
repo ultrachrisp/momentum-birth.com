@@ -1,0 +1,123 @@
+---
+import type { SiteContent } from "@/i18n/types";
+
+interface Props {
+	brand: SiteContent["brand"];
+	nav: SiteContent["nav"];
+	footer: SiteContent["footer"];
+}
+
+const { brand, nav, footer } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer editorial-grid">
+	<div class="site-footer__inner breakout-wide">
+		<div class="site-footer__brand stack stack--sm">
+			<a class="site-footer__logo-link" href="#top">
+				<img
+					src="/logo.svg"
+					alt=""
+					width="32"
+					height="34"
+					aria-hidden="true"
+				/>
+				<span class="site-footer__name">{brand.name}</span>
+			</a>
+			<p class="site-footer__summary">{footer.summary}</p>
+		</div>
+
+		<nav class="site-footer__nav" aria-label="Footer navigation">
+			<ul class="site-footer__list">
+				{
+					nav.links.map((link) => (
+						<li>
+							<a class="site-footer__link" href={link.href}>
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+				<li>
+					<a class="site-footer__link" href="#contact">
+						{nav.ctaLabel}
+					</a>
+				</li>
+			</ul>
+		</nav>
+	</div>
+
+	<div class="site-footer__bottom breakout-wide">
+		<p>&copy; {currentYear} {footer.copyright}</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		background-color: var(--surface-subtle);
+		border-block-start: 1px solid var(--border-subtle);
+		padding-block: clamp(2.5rem, 5vw, 4rem) var(--space-lg);
+	}
+
+	.site-footer__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-lg);
+		padding-block-end: var(--space-lg);
+		border-block-end: 1px solid var(--border-subtle);
+	}
+
+	@media (min-width: 48rem) {
+		.site-footer__inner {
+			flex-direction: row;
+			justify-content: space-between;
+			align-items: flex-start;
+		}
+	}
+
+	.site-footer__logo-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		text-decoration: none;
+	}
+
+	.site-footer__name {
+		font-family: var(--font-serif);
+		font-size: var(--text-lg);
+		font-weight: 600;
+		color: var(--text-accent-plum);
+	}
+
+	.site-footer__summary {
+		max-inline-size: 42ch;
+		font-size: var(--text-sm);
+		color: var(--text-muted);
+	}
+
+	.site-footer__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-xs) var(--space-md);
+		list-style: none;
+	}
+
+	.site-footer__link {
+		font-size: var(--text-sm);
+		font-weight: 500;
+		color: var(--text-secondary);
+		text-decoration: none;
+		padding-block: 0.35rem;
+		display: inline-block;
+	}
+
+	.site-footer__link:hover {
+		color: var(--text-accent-plum);
+	}
+
+	.site-footer__bottom {
+		padding-block-start: var(--space-md);
+		font-size: var(--text-xs);
+		color: var(--text-muted);
+	}
+</style>

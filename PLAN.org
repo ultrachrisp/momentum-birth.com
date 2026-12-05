@@ -85,7 +85,7 @@ from the ground up as a fast, warm, semantic static website.
     combined with lightweight bespoke ~currentColor~ botanical/organic SVGs and
     soft curved section dividers (replacing the mismatched Framer template PNGs).
 
-* Implementation Roadmap [3/6]
+* Implementation Roadmap [4/6]
 
 ** DONE Phase 1: Astro Foundation & Workspace Cleanup [5/5]             :v1:
 - [X] Archive/remove Nuxt 4 scaffold (~app/~, ~nuxt.config.ts~), stray WSL
@@ -119,20 +119,20 @@ from the ground up as a fast, warm, semantic static website.
       organic section wave/arch dividers, and refined chapter icons).
 - [X] Verify responsive ~<Picture />~ ~AVIF~/~WebP~ output sizes and zero CLS.
 
-** TODO Phase 4: Core Sections & Journey-Led Copy (~en~) [0/7]          :v1:
-- [ ] Author structured English copy in ~src/i18n/en.ts~ grounded in the mother's
+** DONE Phase 4: Core Sections & Journey-Led Copy (~en~) [7/7]          :v1:
+- [X] Author structured English copy in ~src/i18n/en.ts~ grounded in the mother's
       journey and tailored to Amsterdam, Almere & Amsterdam metropolitan area families.
-- [ ] Build ~SiteHeader.astro~: sticky glassmorphic bar, desktop anchor nav, CTA,
+- [X] Build ~SiteHeader.astro~: sticky glassmorphic bar, desktop anchor nav, CTA,
       and zero-JS ~popover~ mobile menu.
-- [ ] Build ~HeroSection.astro~: full-bleed warm canvas, centered/asymmetric copy,
+- [X] Build ~HeroSection.astro~: full-bleed warm canvas, centered/asymmetric copy,
       and arch-framed ~tiffany-portrait.png~ with ~fetchpriority="high"~.
-- [ ] Build ~DutchCareContext.astro~: reassuring section explaining how Tiffany
+- [X] Build ~DutchCareContext.astro~: reassuring section explaining how Tiffany
       bridges ~verloskundige~, home/hospital birth, partner support, and ~kraamzorg~.
-- [ ] Build ~BirthJourney.astro~: 3 chronological chapters (Prenatal, Labor,
+- [X] Build ~BirthJourney.astro~: 3 chronological chapters (Prenatal, Labor,
       Postpartum) with desktop sticky imagery and native ~<details>~ inclusions.
-- [ ] Build ~AboutTiffany.astro~ & ~ProcessAndFaq.astro~: Tiffany's story,
+- [X] Build ~AboutTiffany.astro~ & ~ProcessAndFaq.astro~: Tiffany's story,
       credentials, 3-step process, emotional pull-quote, and ~<details>~ FAQ.
-- [ ] Build ~ContactSection.astro~ & ~SiteFooter.astro~: full-bleed plum/earth
+- [X] Build ~ContactSection.astro~ & ~SiteFooter.astro~: full-bleed plum/earth
       invitation banner (~mailto:~ + future booking slot) and semantic footer.
 
 ** TODO Phase 5: Progressive CSS Polish & SEO Readiness [0/3]           :v1:

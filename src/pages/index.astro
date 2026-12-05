@@ -1,64 +1,25 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
-import ResponsivePhoto from "@/components/ResponsivePhoto.astro";
-import ChapterIcon from "@/components/icons/ChapterIcon.astro";
-import BotanicalAccent from "@/components/icons/BotanicalAccent.astro";
-import SectionWave from "@/components/icons/SectionWave.astro";
-
-import tiffanyPortrait from "@/assets/images/tiffany-portrait.png";
-import chapterPrenatal from "@/assets/images/chapter-prenatal.jpg";
-import chapterLabor from "@/assets/images/chapter-labor.jpg";
-import chapterPostpartum from "@/assets/images/chapter-postpartum.jpg";
+import SiteHeader from "@/components/SiteHeader.astro";
+import HeroSection from "@/components/HeroSection.astro";
+import DutchCareContext from "@/components/DutchCareContext.astro";
+import BirthJourney from "@/components/BirthJourney.astro";
+import AboutTiffany from "@/components/AboutTiffany.astro";
+import ProcessAndFaq from "@/components/ProcessAndFaq.astro";
+import ContactSection from "@/components/ContactSection.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import { en } from "@/i18n/en";
 ---
 
-<MainLayout
-	title="Momentum Birth & Rebirth | Doula Support in Amsterdam & Almere"
-	description="Warm, continuous doula and perinatal bodywork support in Amsterdam, Almere, and the Amsterdam metropolitan area."
->
-	<section class="editorial-grid band">
-		<div class="breakout-wide split-layout">
-			<div class="stack">
-				<span class="eyebrow">Amsterdam &amp; Almere &bull; Amsterdam Metropolitan Area</span>
-				<h1 style="font-size: var(--text-display);">
-					Warm, steady support for your birthing journey
-				</h1>
-				<p class="prose">
-					Phase 3 visual assets &amp; image pipeline verification — portrait, chapter editorial
-					photography, and theme-adaptive inline SVGs.
-				</p>
-				<div style="display: flex; align-items: center; gap: var(--space-sm); color: var(--text-accent-sage);">
-					<ChapterIcon name="prenatal" size={36} />
-					<ChapterIcon name="labor" size={36} />
-					<ChapterIcon name="postpartum" size={36} />
-					<BotanicalAccent variant="arc" />
-				</div>
-			</div>
+<MainLayout title={en.meta.title} description={en.meta.description} lang="en" canonicalPath="/">
+	<SiteHeader slot="header" brand={en.brand} nav={en.nav} />
 
-			<div class="arch-frame">
-				<ResponsivePhoto
-					src={tiffanyPortrait}
-					alt="Portrait of Tiffany, Certified Doula and Perinatal Bodyworker"
-					widths={[400, 640, 800]}
-					sizes="(max-width: 56rem) 88vw, 400px"
-					eager
-				/>
-			</div>
-		</div>
-	</section>
+	<HeroSection hero={en.hero} />
+	<DutchCareContext dutchCare={en.dutchCare} />
+	<BirthJourney journey={en.journey} />
+	<AboutTiffany about={en.about} />
+	<ProcessAndFaq process={en.process} faq={en.faq} />
+	<ContactSection contact={en.contact} />
 
-	<SectionWave fill="var(--surface-subtle)" />
-
-	<section class="editorial-grid band band--subtle">
-		<div class="breakout-wide" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-lg);">
-			<div class="arch-frame">
-				<ResponsivePhoto src={chapterPrenatal} alt="Expectant mother resting hands on her belly in morning window light" />
-			</div>
-			<div class="arch-frame">
-				<ResponsivePhoto src={chapterLabor} alt="Doula hands gently comforting a mother's hand in warm bedside lamplight" />
-			</div>
-			<div class="arch-frame">
-				<ResponsivePhoto src={chapterPostpartum} alt="New mother peacefully cradling her sleeping newborn in soft linen" />
-			</div>
-		</div>
-	</section>
+	<SiteFooter slot="footer" brand={en.brand} nav={en.nav} footer={en.footer} />
 </MainLayout>

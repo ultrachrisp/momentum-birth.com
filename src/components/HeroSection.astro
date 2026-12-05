@@ -1,0 +1,168 @@
+---
+import type { SiteContent } from "@/i18n/types";
+import ResponsivePhoto from "@/components/ResponsivePhoto.astro";
+import BotanicalAccent from "@/components/icons/BotanicalAccent.astro";
+import tiffanyPortrait from "@/assets/images/tiffany-portrait.png";
+
+interface Props {
+	hero: SiteContent["hero"];
+}
+
+const { hero } = Astro.props;
+---
+
+<section id="top" class="hero editorial-grid" aria-labelledby="hero-heading">
+	<div class="hero__atmosphere breakout-full" aria-hidden="true">
+		<BotanicalAccent variant="sprig" class="hero__sprig hero__sprig--left" />
+		<BotanicalAccent variant="sprig" class="hero__sprig hero__sprig--right" />
+	</div>
+
+	<div class="hero__layout breakout-wide split-layout">
+		<div class="hero__copy stack">
+			<span class="eyebrow">{hero.eyebrow}</span>
+			<h1 id="hero-heading" class="hero__title">{hero.headline}</h1>
+			<p class="hero__desc">{hero.description}</p>
+
+			<div class="hero__actions">
+				<a class="btn btn--primary" href="#contact">{hero.primaryCta}</a>
+				<a class="btn btn--outline" href="#journey">{hero.secondaryCta}</a>
+			</div>
+
+			<p class="hero__note">{hero.locationNote}</p>
+		</div>
+
+		<figure class="hero__figure">
+			<div class="hero__portrait-wrap">
+				<div class="arch-frame hero__arch">
+					<ResponsivePhoto
+						src={tiffanyPortrait}
+						alt={hero.portraitAlt}
+						widths={[400, 640, 800]}
+						sizes="(max-width: 56rem) 88vw, 410px"
+						eager
+					/>
+				</div>
+			</div>
+			<figcaption class="hero__caption">{hero.portraitCaption}</figcaption>
+		</figure>
+	</div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		overflow-x: clip;
+		padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3rem, 7vw, 6rem);
+		background:
+			radial-gradient(
+				ellipse 70% 55% at 78% 28%,
+				var(--surface-tint-sage) 0%,
+				transparent 65%
+			),
+			radial-gradient(
+				ellipse 55% 45% at 12% 85%,
+				var(--surface-tint-amber) 0%,
+				transparent 60%
+			);
+	}
+
+	.hero__atmosphere {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		overflow: hidden;
+	}
+
+	.hero__sprig {
+		display: none;
+		position: absolute;
+		color: var(--text-accent-sage);
+		opacity: 0.24;
+	}
+
+	@media (min-width: 72rem) {
+		.hero__sprig {
+			display: block;
+		}
+
+		.hero__sprig--left {
+			inset-inline-start: 1.5rem;
+			inset-block-end: 2rem;
+			transform: rotate(-14deg);
+		}
+
+		.hero__sprig--right {
+			inset-inline-end: 1.75rem;
+			inset-block-start: 2.5rem;
+			transform: scaleX(-1) rotate(-10deg);
+		}
+	}
+
+	.hero__layout {
+		position: relative;
+		z-index: 1;
+	}
+
+	.hero__copy {
+		max-inline-size: 58ch;
+	}
+
+	.hero__title {
+		font-size: var(--text-display);
+		letter-spacing: -0.02em;
+	}
+
+	.hero__desc {
+		font-size: var(--text-lg);
+		color: var(--text-secondary);
+		line-height: 1.68;
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-xs);
+		margin-block-start: var(--space-2xs);
+	}
+
+	.hero__note {
+		font-size: var(--text-sm);
+		color: var(--text-muted);
+	}
+
+	.hero__figure {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-xs);
+	}
+
+	.hero__portrait-wrap {
+		position: relative;
+		inline-size: min(100%, 25.5rem);
+	}
+
+	.hero__portrait-wrap::before {
+		content: "";
+		position: absolute;
+		inset: 0.85rem -0.75rem -0.75rem 0.85rem;
+		border-radius: var(--radius-arch);
+		border: 1px solid var(--border-warm);
+		pointer-events: none;
+	}
+
+	.hero__arch {
+		position: relative;
+		z-index: 1;
+		inline-size: 100%;
+	}
+
+	.hero__caption {
+		font-size: var(--text-sm);
+		color: var(--text-muted);
+		font-style: italic;
+		font-family: var(--font-serif);
+		text-align: center;
+	}
+</style>

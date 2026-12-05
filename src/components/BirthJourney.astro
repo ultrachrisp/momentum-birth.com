@@ -1,0 +1,240 @@
+---
+import type { ImageMetadata } from "astro";
+import type { SiteContent } from "@/i18n/types";
+import ResponsivePhoto from "@/components/ResponsivePhoto.astro";
+import ChapterIcon from "@/components/icons/ChapterIcon.astro";
+import BotanicalAccent from "@/components/icons/BotanicalAccent.astro";
+
+import chapterPrenatal from "@/assets/images/chapter-prenatal.jpg";
+import chapterLabor from "@/assets/images/chapter-labor.jpg";
+import chapterPostpartum from "@/assets/images/chapter-postpartum.jpg";
+
+interface Props {
+	journey: SiteContent["journey"];
+}
+
+const { journey } = Astro.props;
+
+const chapterImages: Record<"prenatal" | "labor" | "postpartum", ImageMetadata> = {
+	prenatal: chapterPrenatal,
+	labor: chapterLabor,
+	postpartum: chapterPostpartum,
+};
+---
+
+<section id="journey" class="journey editorial-grid band" aria-labelledby="journey-heading">
+	<div class="section-intro section-intro--centered">
+		<span class="eyebrow eyebrow--plum">{journey.eyebrow}</span>
+		<h2 id="journey-heading" class="journey__title">{journey.title}</h2>
+		<p class="journey__intro">{journey.intro}</p>
+	</div>
+
+	<div class="journey__chapters breakout-wide">
+		{
+			journey.chapters.map((chapter, index) => (
+				<article
+					class:list={[
+						"chapter",
+						{ "chapter--reversed": index % 2 === 1 },
+					]}
+					aria-labelledby={`chapter-${chapter.id}`}
+				>
+					<div class="chapter__media">
+						<div class="arch-frame chapter__arch">
+							<ResponsivePhoto
+								src={chapterImages[chapter.id]}
+								alt={chapter.imageAlt}
+								widths={[400, 640, 880]}
+								sizes="(max-width: 56rem) 90vw, 440px"
+							/>
+						</div>
+					</div>
+
+					<div class="chapter__body stack">
+						<div class="chapter__meta">
+							<span class="chapter__icon-badge" aria-hidden="true">
+								<ChapterIcon name={chapter.id} size={32} />
+							</span>
+							<span class="eyebrow">{chapter.chapterLabel}</span>
+						</div>
+
+						<h3 id={`chapter-${chapter.id}`} class="chapter__title">
+							{chapter.title}
+						</h3>
+
+						<p class="chapter__lead">{chapter.lead}</p>
+
+						<div class="prose">
+							{chapter.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+						</div>
+
+						<details class="disclosure chapter__details">
+							<summary class="disclosure__summary">{chapter.detailsSummary}</summary>
+							<div class="disclosure__body">
+								<ul class="chapter__inclusions">
+									{chapter.inclusions.map((item) => (
+										<li>{item}</li>
+									))}
+								</ul>
+							</div>
+						</details>
+					</div>
+				</article>
+			))
+		}
+	</div>
+
+	<figure class="journey__quote breakout-wide">
+		<BotanicalAccent variant="arc" class="journey__quote-arc" />
+		<blockquote class="journey__quote-text">
+			&ldquo;{journey.quote.text}&rdquo;
+		</blockquote>
+		<figcaption class="journey__quote-author">{journey.quote.attribution}</figcaption>
+	</figure>
+</section>
+
+<style>
+	.journey__title {
+		font-size: var(--text-3xl);
+	}
+
+	.journey__intro {
+		font-size: var(--text-lg);
+		color: var(--text-secondary);
+	}
+
+	.journey__chapters {
+		display: flex;
+		flex-direction: column;
+		gap: clamp(3.5rem, 8vw, 6.5rem);
+	}
+
+	.chapter {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: clamp(1.75rem, 5vw, 4.5rem);
+		align-items: start;
+	}
+
+	@media (min-width: 56rem) {
+		.chapter {
+			grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		}
+
+		.chapter--reversed {
+			grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+		}
+
+		.chapter--reversed .chapter__media {
+			order: 2;
+		}
+
+		.chapter__media {
+			position: sticky;
+			inset-block-start: calc(var(--header-height) + 2rem);
+		}
+	}
+
+	.chapter__arch {
+		inline-size: min(100%, 26rem);
+	}
+
+	.chapter__meta {
+		display: flex;
+		align-items: center;
+		gap: var(--space-xs);
+	}
+
+	.chapter__icon-badge {
+		display: inline-grid;
+		place-items: center;
+		inline-size: 3rem;
+		block-size: 3rem;
+		border-radius: var(--radius-pill);
+		background-color: var(--surface-tint-sage);
+		color: var(--text-accent-sage);
+		flex-shrink: 0;
+	}
+
+	.chapter__title {
+		font-size: var(--text-2xl);
+	}
+
+	.chapter__lead {
+		font-family: var(--font-serif);
+		font-size: var(--text-lg);
+		font-style: italic;
+		color: var(--text-accent-plum);
+		line-height: 1.5;
+	}
+
+	.chapter__details {
+		margin-block-start: var(--space-2xs);
+	}
+
+	.chapter__inclusions {
+		display: flex;
+		flex-direction: column;
+		gap: 0.65rem;
+		list-style: none;
+	}
+
+	.chapter__inclusions li {
+		position: relative;
+		padding-inline-start: 1.35rem;
+	}
+
+	.chapter__inclusions li::before {
+		content: "";
+		position: absolute;
+		inset-inline-start: 0;
+		inset-block-start: 0.65em;
+		inline-size: 0.45rem;
+		block-size: 0.45rem;
+		border-radius: var(--radius-pill);
+		background-color: var(--accent-amber);
+	}
+
+	.journey__quote {
+		margin: clamp(3.5rem, 7vw, 6rem) 0 0;
+		padding: clamp(2.25rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem);
+		border-radius: var(--radius-card);
+		border: 1px solid var(--border-accent);
+		background: linear-gradient(
+			135deg,
+			var(--surface-card) 0%,
+			var(--surface-tint-amber) 55%,
+			var(--surface-tint-plum) 100%
+		);
+		box-shadow: var(--shadow-soft);
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-sm);
+	}
+
+	.journey__quote-arc {
+		color: var(--text-accent-warm);
+		inline-size: min(100%, 16rem);
+		block-size: auto;
+	}
+
+	.journey__quote-text {
+		margin: 0;
+		max-inline-size: 46ch;
+		font-family: var(--font-serif);
+		font-size: var(--text-xl);
+		font-style: italic;
+		line-height: 1.48;
+		color: var(--text-accent-plum);
+	}
+
+	.journey__quote-author {
+		font-size: var(--text-xs);
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
+</style>

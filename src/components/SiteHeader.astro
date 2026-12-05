@@ -1,0 +1,280 @@
+---
+import type { SiteContent } from "@/i18n/types";
+
+interface Props {
+	brand: SiteContent["brand"];
+	nav: SiteContent["nav"];
+}
+
+const { brand, nav } = Astro.props;
+---
+
+<header class="site-header editorial-grid">
+	<div class="site-header__inner breakout-wide">
+		<a class="site-header__brand" href="#top">
+			<img
+				src="/logo.svg"
+				alt=""
+				width="38"
+				height="40"
+				class="site-header__logo"
+				aria-hidden="true"
+			/>
+			<span class="site-header__name">{brand.name}</span>
+		</a>
+
+		<nav class="site-header__desktop-nav" aria-label="Primary navigation">
+			<ul class="site-header__list">
+				{
+					nav.links.map((link) => (
+						<li>
+							<a class="site-header__link" href={link.href}>
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<div class="site-header__actions">
+			<a class="btn btn--primary site-header__cta" href="#contact">
+				{nav.ctaLabel}
+			</a>
+
+			<button
+				type="button"
+				class="site-header__menu-btn"
+				popovertarget="mobile-nav"
+				aria-label={nav.menuOpenLabel}
+			>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 24 24"
+					width="24"
+					height="24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<line x1="4" y1="7" x2="20" y2="7" />
+					<line x1="4" y1="12" x2="20" y2="12" />
+					<line x1="4" y1="17" x2="20" y2="17" />
+				</svg>
+			</button>
+		</div>
+	</div>
+
+	<!-- Zero-JS native HTML popover drawer for mobile -->
+	<nav
+		id="mobile-nav"
+		popover="auto"
+		class="nav-popover"
+		aria-label="Mobile navigation"
+	>
+		<div class="mobile-nav__header">
+			<span class="site-header__name">{brand.name}</span>
+			<button
+				type="button"
+				class="site-header__close-btn"
+				popovertarget="mobile-nav"
+				popovertargetaction="hide"
+				aria-label={nav.menuCloseLabel}
+			>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 24 24"
+					width="24"
+					height="24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<line x1="6" y1="6" x2="18" y2="18" />
+					<line x1="18" y1="6" x2="6" y2="18" />
+				</svg>
+			</button>
+		</div>
+
+		<ul class="mobile-nav__list">
+			{
+				nav.links.map((link) => (
+					<li>
+						<a class="mobile-nav__link" href={link.href}>
+							{link.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+
+		<a class="btn btn--primary mobile-nav__cta" href="#contact">
+			{nav.ctaLabel}
+		</a>
+	</nav>
+</header>
+
+<style>
+	.site-header {
+		position: sticky;
+		inset-block-start: 0;
+		z-index: 50;
+		min-block-size: var(--header-height);
+		background-color: var(--surface-nav);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+		border-block-end: 1px solid var(--border-subtle);
+	}
+
+	.site-header__inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-sm);
+		padding-block: 0.75rem;
+	}
+
+	.site-header__brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.65rem;
+		text-decoration: none;
+		color: var(--text-primary);
+		min-block-size: 3rem;
+	}
+
+	.site-header__logo {
+		inline-size: 2.25rem;
+		block-size: auto;
+		flex-shrink: 0;
+	}
+
+	.site-header__name {
+		font-family: var(--font-serif);
+		font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
+		font-weight: 600;
+		color: var(--text-accent-plum);
+		letter-spacing: -0.01em;
+	}
+
+	.site-header__desktop-nav {
+		display: none;
+	}
+
+	.site-header__list {
+		display: flex;
+		align-items: center;
+		gap: clamp(1.25rem, 2.5vw, 2.25rem);
+		list-style: none;
+	}
+
+	.site-header__link {
+		font-size: var(--text-sm);
+		font-weight: 500;
+		color: var(--text-primary);
+		text-decoration: none;
+		padding-block: 0.5rem;
+		transition: color 0.2s ease;
+	}
+
+	.site-header__link:hover {
+		color: var(--text-accent-plum);
+	}
+
+	.site-header__actions {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.site-header__cta {
+		display: none;
+		min-block-size: 2.65rem;
+		padding-block: 0.55rem;
+		padding-inline: 1.25rem;
+	}
+
+	.site-header__menu-btn,
+	.site-header__close-btn {
+		display: inline-grid;
+		place-items: center;
+		inline-size: 3rem;
+		block-size: 3rem;
+		padding: 0;
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radius-pill);
+		background-color: var(--surface-card);
+		color: var(--text-primary);
+		cursor: pointer;
+		transition:
+			border-color 0.2s ease,
+			background-color 0.2s ease;
+	}
+
+	.site-header__menu-btn:hover,
+	.site-header__close-btn:hover {
+		border-color: var(--border-accent);
+		background-color: var(--surface-tint-plum);
+	}
+
+	.mobile-nav__header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-sm);
+		padding-block-end: var(--space-sm);
+		border-block-end: 1px solid var(--border-subtle);
+	}
+
+	.mobile-nav__list {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		list-style: none;
+	}
+
+	.mobile-nav__link {
+		display: flex;
+		align-items: center;
+		min-block-size: 3.1rem;
+		padding-inline: 0.5rem;
+		border-radius: var(--radius-sm);
+		font-family: var(--font-serif);
+		font-size: var(--text-xl);
+		color: var(--text-primary);
+		text-decoration: none;
+		transition:
+			background-color 0.2s ease,
+			color 0.2s ease;
+	}
+
+	.mobile-nav__link:hover {
+		background-color: var(--surface-tint-plum);
+		color: var(--text-accent-plum);
+	}
+
+	.mobile-nav__cta {
+		margin-block-start: auto;
+		inline-size: 100%;
+	}
+
+	@media (min-width: 30rem) {
+		.site-header__cta {
+			display: inline-flex;
+		}
+	}
+
+	@media (min-width: 58rem) {
+		.site-header__desktop-nav {
+			display: block;
+		}
+
+		.site-header__menu-btn {
+			display: none;
+		}
+	}
+</style>

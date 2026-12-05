@@ -1,0 +1,111 @@
+---
+import type { SiteContent } from "@/i18n/types";
+import SectionWave from "@/components/icons/SectionWave.astro";
+import BotanicalAccent from "@/components/icons/BotanicalAccent.astro";
+
+interface Props {
+	about: SiteContent["about"];
+}
+
+const { about } = Astro.props;
+---
+
+<SectionWave fill="var(--surface-card)" />
+
+<section
+	id="about"
+	class="about editorial-grid band band--card"
+	aria-labelledby="about-heading"
+>
+	<div class="about__decor breakout-full" aria-hidden="true">
+		<BotanicalAccent variant="sprig" class="about__sprig" />
+	</div>
+
+	<div class="about__content stack">
+		<span class="eyebrow">{about.eyebrow}</span>
+		<h2 id="about-heading" class="about__title">{about.title}</h2>
+
+		<div class="prose about__narrative">
+			{about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+		</div>
+
+		<ul class="about__credentials" aria-label="Qualifications and areas of care">
+			{
+				about.credentials.map((credential) => (
+					<li class="pill-badge">
+						<span class="about__check" aria-hidden="true">
+							&#10003;
+						</span>
+						<span>{credential}</span>
+					</li>
+				))
+			}
+		</ul>
+
+		<div class="about__actions">
+			<a class="btn btn--primary" href="#contact">{about.ctaLabel}</a>
+		</div>
+	</div>
+</section>
+
+<SectionWave flip fill="var(--surface-card)" />
+
+<style>
+	.about {
+		position: relative;
+		overflow-x: clip;
+		border-block: 0;
+	}
+
+	.about__decor {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+
+	.about__sprig {
+		display: none;
+		position: absolute;
+		inset-inline-end: 2.5rem;
+		inset-block-start: 3rem;
+		color: var(--text-accent-sage);
+		opacity: 0.2;
+		transform: scaleX(-1);
+	}
+
+	@media (min-width: 72rem) {
+		.about__sprig {
+			display: block;
+		}
+	}
+
+	.about__content {
+		position: relative;
+		z-index: 1;
+	}
+
+	.about__title {
+		font-size: var(--text-3xl);
+	}
+
+	.about__narrative {
+		font-size: var(--text-base);
+	}
+
+	.about__credentials {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-xs);
+		list-style: none;
+		margin-block: var(--space-2xs);
+	}
+
+	.about__check {
+		color: var(--text-accent-plum);
+		font-weight: 700;
+	}
+
+	.about__actions {
+		margin-block-start: var(--space-2xs);
+	}
+</style>
