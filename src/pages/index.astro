@@ -1,24 +1,59 @@
 ---
-import "@fontsource-variable/lora";
-import "@fontsource-variable/plus-jakarta-sans";
+import { Picture } from "astro:assets";
+import MainLayout from "@/layouts/MainLayout.astro";
+import tiffanyPortrait from "@/assets/images/tiffany-portrait.png";
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Momentum Birth &amp; Rebirth | Doula Support in Amsterdam &amp; Almere</title>
-		<meta
-			name="description"
-			content="Warm, continuous doula and perinatal bodywork support in Amsterdam, Almere, and the Amsterdam metropolitan area."
-		/>
-		<link rel="icon" type="image/svg+xml" href="/logo.svg" />
-	</head>
-	<body>
-		<main>
-			<h1>Momentum Birth &amp; Rebirth</h1>
-			<p>Astro static foundation verified — zero client JavaScript.</p>
-		</main>
-	</body>
-</html>
+<MainLayout
+	title="Momentum Birth & Rebirth | Doula Support in Amsterdam & Almere"
+	description="Warm, continuous doula and perinatal bodywork support in Amsterdam, Almere, and the Amsterdam metropolitan area."
+>
+	<section class="editorial-grid band">
+		<div class="breakout-wide split-layout">
+			<div class="stack">
+				<span class="eyebrow">Amsterdam &amp; Almere &bull; Amsterdam Metropolitan Area</span>
+				<h1 style="font-size: var(--text-display);">
+					Warm, steady support for your birthing journey
+				</h1>
+				<p class="prose">
+					Phase 2 layout &amp; token scaffold — centered reading measure, full-bleed surface bands,
+					and zero-JS interactive primitives verified.
+				</p>
+				<div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+					<a class="btn btn--primary" href="#contact">Book a Free Chat</a>
+					<a class="btn btn--outline" href="#journey">Explore Support</a>
+				</div>
+			</div>
+
+			<div class="arch-frame">
+				<Picture
+					src={tiffanyPortrait}
+					formats={["avif", "webp"]}
+					fallbackFormat="webp"
+					widths={[400, 640, 800]}
+					sizes="(max-width: 56rem) 88vw, 400px"
+					alt="Portrait of Tiffany, Certified Doula and Perinatal Bodyworker"
+					loading="eager"
+					fetchpriority="high"
+				/>
+			</div>
+		</div>
+	</section>
+
+	<section id="journey" class="editorial-grid band band--subtle">
+		<div class="stack">
+			<span class="eyebrow eyebrow--plum">Zero-JS Disclosure Check</span>
+			<h2 style="font-size: var(--text-2xl);">Centered reading track (~65ch)</h2>
+			<details class="disclosure">
+				<summary class="disclosure__summary">What&rsquo;s included in Phase 2?</summary>
+				<div class="disclosure__body">
+					<p>
+						Two-tier light-dark() design tokens, 5-track Editorial Breakout Grid, native HTML
+						popover drawer styles, smooth CSS details disclosures, and semantic MainLayout with
+						LocalBusiness JSON-LD.
+					</p>
+				</div>
+			</details>
+		</div>
+	</section>
+</MainLayout>

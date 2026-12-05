@@ -85,7 +85,7 @@ from the ground up as a fast, warm, semantic static website.
     combined with lightweight bespoke ~currentColor~ botanical/organic SVGs and
     soft curved section dividers (replacing the mismatched Framer template PNGs).
 
-* Implementation Roadmap [1/6]
+* Implementation Roadmap [2/6]
 
 ** DONE Phase 1: Astro Foundation & Workspace Cleanup [5/5]             :v1:
 - [X] Archive/remove Nuxt 4 scaffold (~app/~, ~nuxt.config.ts~), stray WSL
@@ -97,15 +97,15 @@ from the ground up as a fast, warm, semantic static website.
 - [X] Set up linting & formatting scripts (~astro check~, ~eslint~) with minimal deps.
 - [X] Verify clean ~npm run build~ producing ~0 KB~ client JS in ~dist/~.
 
-** TODO Phase 2: Design Tokens & Editorial Breakout Grid [0/4]          :v1:
-- [ ] Create ~src/styles/reset.css~ and ~src/styles/tokens.css~ with two-tier CSS
+** DONE Phase 2: Design Tokens & Editorial Breakout Grid [4/4]          :v1:
+- [X] Create ~src/styles/reset.css~ and ~src/styles/tokens.css~ with two-tier CSS
       custom properties (primitives + ~light-dark()~ semantic surface/text tokens),
       fluid ~clamp()~ typography, radii, and warm ambient shadows.
-- [ ] Build ~src/styles/layout.css~ implementing the 5-track Editorial Breakout
+- [X] Build ~src/styles/layout.css~ implementing the 5-track Editorial Breakout
       Grid (~[full]~, ~[wide]~, ~[content]~) using CSS logical properties.
-- [ ] Style core zero-JS interactive primitives: buttons, arch frames, ~popover~
+- [X] Style core zero-JS interactive primitives: buttons, arch frames, ~popover~
       drawer transitions, and smooth ~<details>~ accordions (~::details-content~).
-- [ ] Build base ~MainLayout.astro~ with semantic landmarks, skip-to-content link,
+- [X] Build base ~MainLayout.astro~ with semantic landmarks, skip-to-content link,
       localized ~<head>~ metadata, and OpenGraph / ~LocalBusiness~ JSON-LD schema
       targeting Doula services in Amsterdam, Almere & the Amsterdam metropolitan area.
 
