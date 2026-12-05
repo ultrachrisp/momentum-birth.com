@@ -85,7 +85,7 @@ from the ground up as a fast, warm, semantic static website.
     combined with lightweight bespoke ~currentColor~ botanical/organic SVGs and
     soft curved section dividers (replacing the mismatched Framer template PNGs).
 
-* Implementation Roadmap [4/6]
+* Implementation Roadmap [5/6]
 
 ** DONE Phase 1: Astro Foundation & Workspace Cleanup [5/5]             :v1:
 - [X] Archive/remove Nuxt 4 scaffold (~app/~, ~nuxt.config.ts~), stray WSL
@@ -135,12 +135,12 @@ from the ground up as a fast, warm, semantic static website.
 - [X] Build ~ContactSection.astro~ & ~SiteFooter.astro~: full-bleed plum/earth
       invitation banner (~mailto:~ + future booking slot) and semantic footer.
 
-** TODO Phase 5: Progressive CSS Polish & SEO Readiness [0/3]           :v1:
-- [ ] Add subtle CSS-only hover states and scroll-driven reveals guarded by
+** DONE Phase 5: Progressive CSS Polish & SEO Readiness [3/3]           :v1:
+- [X] Add subtle CSS-only hover states and scroll-driven reveals guarded by
       ~@supports (animation-timeline: view())~ and ~prefers-reduced-motion~.
-- [ ] Add clean ~@media print~ stylesheet (helpful for parents printing birth
+- [X] Add clean ~@media print~ stylesheet (helpful for parents printing birth
       support info) and static ~robots.txt~ + ~sitemap-index.xml~.
-- [ ] Review copy length resilience and flexible pill/grid sizing ahead of Dutch
+- [X] Review copy length resilience and flexible pill/grid sizing ahead of Dutch
       compound words.
 
 ** TODO Phase 6: Zero-JS, Accessibility & Lighthouse Verification [0/4] :v1:a11y:

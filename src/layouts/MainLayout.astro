@@ -5,6 +5,8 @@ import "@/styles/reset.css";
 import "@/styles/tokens.css";
 import "@/styles/layout.css";
 import "@/styles/components.css";
+import "@/styles/motion.css";
+import "@/styles/print.css";
 
 interface Props {
 	title: string;
@@ -69,6 +71,7 @@ const structuredData = {
 		<meta name="description" content={description} />
 		<meta name="theme-color" content="#f4f0e8" />
 		<link rel="canonical" href={canonicalUrl} />
+		<link rel="sitemap" href="/sitemap.xml" />
 		<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 		<link rel="icon" href="/favicon.ico" sizes="any" />
 

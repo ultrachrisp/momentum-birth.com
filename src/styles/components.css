@@ -102,6 +102,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.45rem;
+	max-inline-size: 100%;
 	padding-block: 0.45rem;
 	padding-inline: 1rem;
 	border-radius: var(--radius-pill);
@@ -110,6 +111,7 @@
 	font-size: var(--text-sm);
 	font-weight: 500;
 	color: var(--text-primary);
+	overflow-wrap: break-word;
 }
 
 /* ── Organic Arch Frame ──────────────────────────────────────────────────── */
