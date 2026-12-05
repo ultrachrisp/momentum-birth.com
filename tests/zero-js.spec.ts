@@ -118,7 +118,7 @@ test.describe("Zero-JS static functionality", () => {
 		const mailtoLink = page.locator('#contact a[href^="mailto:"]').first();
 		await expect(mailtoLink).toHaveAttribute(
 			"href",
-			/^mailto:contact@momentum-birth\.com/,
+			/^mailto:info@momentum-birth\.com/,
 		);
 
 		const robotsRes = await request.get("/robots.txt");
