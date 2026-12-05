@@ -11,9 +11,9 @@ from the ground up as a fast, warm, semantic static website.
 - *Tone & Narrative*: Grounded, calm, and empathetic. Frame Tiffany's services
   around what the expectant mother experiences across her birthing journey—not
   as a transactional package menu.
-- *Service Area*: In-person support focused on *Amsterdam, Almere, and the wider
-  Randstad*, with virtual birth preparation available across the Netherlands and
-  worldwide.
+- *Service Area*: In-person support focused on *Amsterdam, Almere, and the
+  Amsterdam metropolitan area*, with virtual birth preparation available across
+  the Netherlands and worldwide.
 - *Zero-JS Core*: 100% of navigation, disclosures, layout, and contact flows must
   work with JavaScript disabled (~0 KB~ client JS shipped in v1). JavaScript is
   reserved strictly for future progressive enhancements (e.g. booking widget).
@@ -27,16 +27,16 @@ from the ground up as a fast, warm, semantic static website.
 
 * Architecture & Technical Decisions
 
-| Concern            | Choice                                      | Rationale                                                                 |
-|--------------------+---------------------------------------------+---------------------------------------------------------------------------|
-| Static Generator   | *Astro* (~output: 'static'~)                | Ships ~0 KB~ JS by default; component authoring; built-in i18n & islands. |
-| Image Pipeline     | ~astro:assets~ (~Sharp~)                    | Compresses ~Designer.png~ (2.6 MB) & photos to responsive ~AVIF~/~WebP~.  |
-| Typography         | Self-hosted variable ~.woff2~ fonts         | ~Lora~ (headings) + ~Plus Jakarta Sans~ (body); zero Google CDN requests. |
-| Mobile Navigation  | Native HTML ~popover~ API                   | Works with JS disabled; built-in Escape-key & light-dismiss a11y.         |
-| Accordions         | Native ~<details>~ + CSS ~::details-content~ | Zero-JS expandable package inclusions and FAQ items.                      |
-| Styling & Theming  | Scoped CSS + Semantic ~light-dark()~ tokens | Low dependencies; sets up v2 "Warm Candlelight" dark mode cleanly.        |
-| Localization Prep  | Typed dictionary (~src/i18n/en.ts~)         | Keeps copy decoupled from markup; ~prefixDefaultLocale: false~ (~/'~ + ~/nl/~). |
-| Verification       | Playwright (~javaScriptEnabled: false~) + Axe + LHCI | Proves zero-JS parity, a11y compliance, and Lighthouse scores via CLI. |
+| Concern           | Choice                                               | Rationale                                                                       |
+|-------------------+------------------------------------------------------+---------------------------------------------------------------------------------|
+| Static Generator  | *Astro* (~output: 'static'~)                         | Ships ~0 KB~ JS by default; component authoring; built-in i18n & islands.       |
+| Image Pipeline    | ~astro:assets~ (~Sharp~)                             | Compresses ~Designer.png~ (2.6 MB) & photos to responsive ~AVIF~/~WebP~.        |
+| Typography        | Self-hosted variable ~.woff2~ fonts                  | ~Lora~ (headings) + ~Plus Jakarta Sans~ (body); zero Google CDN requests.       |
+| Mobile Navigation | Native HTML ~popover~ API                            | Works with JS disabled; built-in Escape-key & light-dismiss a11y.               |
+| Accordions        | Native ~<details>~ + CSS ~::details-content~         | Zero-JS expandable package inclusions and FAQ items.                            |
+| Styling & Theming | Scoped CSS + Semantic ~light-dark()~ tokens          | Low dependencies; sets up v2 "Warm Candlelight" dark mode cleanly.              |
+| Localization Prep | Typed dictionary (~src/i18n/en.ts~)                  | Keeps copy decoupled from markup; ~prefixDefaultLocale: false~ (~/'~ + ~/nl/~). |
+| Verification      | Playwright (~javaScriptEnabled: false~) + Axe + LHCI | Proves zero-JS parity, a11y compliance, and Lighthouse scores via CLI.          |
 
 * Content & Visual Direction
 
@@ -44,7 +44,7 @@ from the ground up as a fast, warm, semantic static website.
 1. *Skip Link & Sticky Header*: Brand mark (~logo.svg~), calm section anchors,
    primary *"Book a Free Chat"* pill CTA, and native ~popover~ mobile drawer.
 2. *Editorial Hero*: Warm reassurance headline grounded in Amsterdam, Almere &
-   the Randstad; arch-framed ~<Picture />~ portrait of Tiffany (~Designer.png~)
+   the Amsterdam metropolitan area; arch-framed ~<Picture />~ portrait of Tiffany (~Designer.png~)
    paired with subtle botanical/organic SVG framing across the wide grid.
 3. *Alongside Your Dutch Care Team*: Empathetic bridge explaining how a doula
    complements Dutch ~verloskundigen~ (midwives), home or hospital
@@ -54,7 +54,7 @@ from the ground up as a fast, warm, semantic static website.
    - *Chapter I — Preparing in Confidence (Prenatal)*: Releasing fear, birth
      mapping, biomechanics, partner coaching, navigating Dutch birth settings.
    - *Chapter II — Held Through Every Wave (Labor & Birth)*: 24/7 on-call from
-     37 weeks in Amsterdam/Almere/Randstad, continuous presence, Shiatsu
+     37 weeks across Amsterdam, Almere & the Amsterdam metropolitan area, continuous presence, Shiatsu
      acupressure & massage, protecting your birth space, golden-hour care.
    - *Chapter III — Nurturing the Rebirth (Fourth Trimester)*: Nourishing home
      visits, birth story debriefing, restorative Shiatsu bodywork & warming
@@ -67,8 +67,8 @@ from the ground up as a fast, warm, semantic static website.
    preparation → Continuous care*) + ~<details>~ FAQ (partners, midwives,
    medicated/belly births, Dutch ~aanvullende verzekering~ reimbursement tips).
 7. *Gentle Invitation & Footer*: Full-bleed warm sanctuary banner with ~mailto:~
-   CTA (plus progressive-enhancement slot for v2 booking), Randstad service area
-   summary, and accessible footer.
+   CTA (plus progressive-enhancement slot for v2 booking), Amsterdam metropolitan
+   area service summary, and accessible footer.
 
 ** Palette & Asset Strategy
 - *Palette* (harmonized with ~Designer.png~ & ~logo.svg~):
@@ -85,17 +85,17 @@ from the ground up as a fast, warm, semantic static website.
     combined with lightweight bespoke ~currentColor~ botanical/organic SVGs and
     soft curved section dividers (replacing the mismatched Framer template PNGs).
 
-* Implementation Roadmap [0/6]
+* Implementation Roadmap [1/6]
 
-** TODO Phase 1: Astro Foundation & Workspace Cleanup [0/5]             :v1:
-- [ ] Archive/remove Nuxt 4 scaffold (~app/~, ~nuxt.config.ts~), stray WSL
+** DONE Phase 1: Astro Foundation & Workspace Cleanup [5/5]             :v1:
+- [X] Archive/remove Nuxt 4 scaffold (~app/~, ~nuxt.config.ts~), stray WSL
       ~:Zone.Identifier~ files, and unused Framer template dump if no longer needed.
-- [ ] Initialize lean Astro static configuration (~astro.config.mjs~, ~tsconfig.json~,
+- [X] Initialize lean Astro static configuration (~astro.config.mjs~, ~tsconfig.json~,
       ~package.json~) with ~sharp~ image service and static ~i18n~ (~en~ default, ~nl~ ready).
-- [ ] Add self-hosted variable font packages/files (~Lora~ & ~Plus Jakarta Sans~)
+- [X] Add self-hosted variable font packages/files (~Lora~ & ~Plus Jakarta Sans~)
       with ~font-display: swap~ preloads.
-- [ ] Set up linting & formatting scripts (~astro check~, ~eslint~) with minimal deps.
-- [ ] Verify clean ~npm run build~ producing ~0 KB~ client JS in ~dist/~.
+- [X] Set up linting & formatting scripts (~astro check~, ~eslint~) with minimal deps.
+- [X] Verify clean ~npm run build~ producing ~0 KB~ client JS in ~dist/~.
 
 ** TODO Phase 2: Design Tokens & Editorial Breakout Grid [0/4]          :v1:
 - [ ] Create ~src/styles/reset.css~ and ~src/styles/tokens.css~ with two-tier CSS
@@ -107,7 +107,7 @@ from the ground up as a fast, warm, semantic static website.
       drawer transitions, and smooth ~<details>~ accordions (~::details-content~).
 - [ ] Build base ~MainLayout.astro~ with semantic landmarks, skip-to-content link,
       localized ~<head>~ metadata, and OpenGraph / ~LocalBusiness~ JSON-LD schema
-      targeting Doula services in Amsterdam, Almere & the Randstad.
+      targeting Doula services in Amsterdam, Almere & the Amsterdam metropolitan area.
 
 ** TODO Phase 3: Visual Assets & Photography Curation [0/4]             :v1:
 - [ ] Move ~public/Designer.png~ to ~src/assets/images/tiffany-portrait.png~ and
@@ -121,7 +121,7 @@ from the ground up as a fast, warm, semantic static website.
 
 ** TODO Phase 4: Core Sections & Journey-Led Copy (~en~) [0/7]          :v1:
 - [ ] Author structured English copy in ~src/i18n/en.ts~ grounded in the mother's
-      journey and tailored to Amsterdam, Almere & Randstad families.
+      journey and tailored to Amsterdam, Almere & Amsterdam metropolitan area families.
 - [ ] Build ~SiteHeader.astro~: sticky glassmorphic bar, desktop anchor nav, CTA,
       and zero-JS ~popover~ mobile menu.
 - [ ] Build ~HeroSection.astro~: full-bleed warm canvas, centered/asymmetric copy,

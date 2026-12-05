@@ -1,6 +1,13 @@
 // @ts-check
-import withNuxt from "./.nuxt/eslint.config.mjs";
+import eslint from "@eslint/js";
+import eslintPluginAstro from "eslint-plugin-astro";
+import tseslint from "typescript-eslint";
 
-export default withNuxt({
-	ignores: ["dist/**", ".output/**", "inspiration/**"],
-});
+export default [
+	{
+		ignores: ["dist/**", ".astro/**", "node_modules/**"],
+	},
+	eslint.configs.recommended,
+	...tseslint.configs.recommended,
+	...eslintPluginAstro.configs.recommended,
+];

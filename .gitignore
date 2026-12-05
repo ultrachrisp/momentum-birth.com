@@ -1,24 +1,33 @@
-# Nuxt dev/build outputs
-.output
-.data
-.nuxt
-.nitro
-.cache
-dist
+# Astro build outputs
+dist/
+.astro/
 
 # Node dependencies
-node_modules
+node_modules/
+
+# Test & audit artifacts
+playwright-report/
+test-results/
+.lighthouseci/
 
 # Logs
-logs
+logs/
 *.log
+npm-debug.log*
 
-# Misc
+# OS & WSL metadata
 .DS_Store
-.fleet
-.idea
+Thumbs.db
+*:Zone.Identifier
 
-# Local env files
+# Editor backups & IDE files
+*~
+#*#
+.#*
+.fleet/
+.idea/
+
+# Local environment files
 .env
 .env.*
 !.env.example

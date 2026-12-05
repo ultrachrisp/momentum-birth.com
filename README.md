@@ -1,75 +1,20 @@
-# Nuxt Minimal Starter
+# Momentum Birth & Rebirth
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Static website for **Momentum Birth & Rebirth** — Tiffany's doula and perinatal bodywork practice serving families in Amsterdam, Almere, and the Amsterdam metropolitan area.
 
-## Setup
+Built with [Astro](https://astro.build) (`output: "static"`), semantic HTML, modern CSS, self-hosted variable fonts, and zero client-side JavaScript in v1.
 
-Make sure to install dependencies:
+## Commands
 
-```bash
-# npm
-npm install
+| Command | Action |
+| :--- | :--- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Start local dev server (`localhost:4321`) |
+| `npm run build` | Build static site to `./dist/` |
+| `npm run preview` | Preview the built static site locally |
+| `npm run check` | Run Astro & TypeScript diagnostics |
+| `npm run lint` | Run ESLint (TypeScript + Astro) |
 
-# pnpm
-pnpm install
+## Project Plan
 
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Implementation phases and future iterations (Dutch localization, warm dark mode, progressive booking) are tracked in [`PLAN.org`](./PLAN.org).
