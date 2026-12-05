@@ -1,12 +1,13 @@
 # Visual & Typography Credits
 
-All media and typography assets used by **Momentum Birth & Rebirth** are self-hosted locally in this repository for zero third-party tracking and optimal Lighthouse performance.
+All media and typography assets used by **Momentum-Birth** (`momentum-birth.com`) are self-hosted locally in this repository for zero third-party tracking and optimal Lighthouse performance.
 
 ## Brand & Portrait Assets
-* `public/logo.svg` — Original Momentum Birth & Rebirth emblem.
+* `public/logo.svg` — Original Momentum-Birth emblem.
 * `src/assets/images/tiffany-portrait.png` — Portrait of Tiffany (provided by client; optimized to responsive `AVIF`/`WebP` at build time via `astro:assets`).
-* `src/components/icons/ChapterIcon.astro` — Theme-adaptive (`currentColor`) line-art chapter illustrations derived from the project's original `pre-birth`, `birth`, and `post-birth` SVGs.
+* `src/components/icons/ChapterIcon.astro` — Smooth, minimal `currentColor` chapter icons drawn on a `32×32` grid.
 * `src/components/icons/BotanicalAccent.astro` & `SectionWave.astro` — Custom inline SVG botanical accents and organic section dividers.
+* **Spinning Babies®** — Registered trademark of Maternity House Publishing, Inc. Referenced with proper attribution and link in `AboutTiffany.astro`; if Tiffany provides an official certified practitioner badge from her Spinning Babies® portal, it can be placed directly into `.cert-card__mark`.
 
 ## Journey Chapter Editorial Visuals
 * `src/assets/images/chapter-prenatal.jpg` — Custom editorial visual for Chapter I (Prenatal Preparation).

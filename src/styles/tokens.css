@@ -6,8 +6,8 @@
  */
 
 :root {
-	/* v1 ships in light mode; v2 switches to `light dark` */
-	color-scheme: light;
+	/* Automatic Light / Warm Candlelight Dark mode with zero-JS manual overrides */
+	color-scheme: light dark;
 
 	/* ── Tier 1: Color Primitives ─────────────────────────────────────────── */
 	/* Light warm neutrals */
@@ -62,7 +62,11 @@
 	--surface-tint-sage: light-dark(var(--palette-sage-100), rgb(77 104 99 / 0.24));
 	--surface-tint-amber: light-dark(var(--palette-amber-100), rgb(188 128 52 / 0.2));
 	--surface-sanctuary: light-dark(var(--palette-plum-700), var(--palette-plum-900));
-	--surface-sanctuary-end: light-dark(var(--palette-plum-900), var(--palette-espresso-900));
+	--surface-sanctuary-end: light-dark(var(--palette-plum-900), #231221);
+
+	--btn-primary-bg: light-dark(var(--palette-plum-700), var(--palette-plum-200));
+	--btn-primary-hover: light-dark(var(--palette-plum-800), var(--palette-plum-100));
+	--btn-primary-fg: light-dark(var(--palette-white), var(--palette-espresso-950));
 
 	--text-primary: light-dark(var(--palette-ink-900), var(--palette-parchment-100));
 	--text-secondary: light-dark(var(--palette-ink-700), var(--palette-parchment-300));
@@ -140,4 +144,17 @@
 	--wide-max: 78rem;
 	--gutter: clamp(1.25rem, 4vw, 3rem);
 	--header-height: 4.75rem;
+}
+
+/* Zero-JS manual theme override via radio inputs in SiteFooter */
+:root:has(#theme-light:checked) {
+	color-scheme: light;
+}
+
+:root:has(#theme-dark:checked) {
+	color-scheme: dark;
+}
+
+:root:has(#theme-system:checked) {
+	color-scheme: light dark;
 }

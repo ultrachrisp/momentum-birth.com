@@ -35,7 +35,7 @@ test.describe("Zero-JS static functionality", () => {
 			expect(alt?.trim().length).toBeGreaterThan(0);
 		}
 
-		// Verify zero horizontal overflow using CSS bounding box check via locator
+		// Verify zero horizontal overflow using bounding box check
 		const bodyBox = await page.locator("body").boundingBox();
 		const viewport = page.viewportSize();
 		expect(bodyBox).not.toBeNull();
@@ -93,21 +93,40 @@ test.describe("Zero-JS static functionality", () => {
 		await expect(firstFaq).not.toHaveAttribute("open", "");
 	});
 
+	test("switches to Warm Candlelight dark mode without JS", async ({ page }, testInfo) => {
+		await page.goto("/");
+
+		const darkLabel = page.locator('label[for="theme-dark"]');
+		await darkLabel.scrollIntoViewIfNeeded();
+		await darkLabel.click();
+
+		await expect(page.locator("#theme-dark")).toBeChecked();
+		await expect(page.locator("body")).toHaveCSS("background-color", "rgb(27, 22, 21)");
+
+		if (testInfo.project.name === "desktop") {
+			await page.locator("#top").scrollIntoViewIfNeeded();
+			await page.screenshot({
+				path: "test-results/visual-desktop-dark.png",
+				fullPage: true,
+			});
+		}
+	});
+
 	test("serves valid contact mailto, robots.txt, and sitemap.xml", async ({ page, request }) => {
 		await page.goto("/");
 
 		const mailtoLink = page.locator('#contact a[href^="mailto:"]').first();
 		await expect(mailtoLink).toHaveAttribute(
 			"href",
-			/^mailto:contact@momentum-birth-rebirth\.com/,
+			/^mailto:contact@momentum-birth\.com/,
 		);
 
 		const robotsRes = await request.get("/robots.txt");
 		expect(robotsRes.status()).toBe(200);
-		expect(await robotsRes.text()).toContain("Sitemap: https://momentum-rebirth.com/sitemap.xml");
+		expect(await robotsRes.text()).toContain("Sitemap: https://momentum-birth.com/sitemap.xml");
 
 		const sitemapRes = await request.get("/sitemap.xml");
 		expect(sitemapRes.status()).toBe(200);
-		expect(await sitemapRes.text()).toContain("<loc>https://momentum-rebirth.com/</loc>");
+		expect(await sitemapRes.text()).toContain("<loc>https://momentum-birth.com/</loc>");
 	});
 });

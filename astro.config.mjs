@@ -2,7 +2,7 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-	site: "https://momentum-rebirth.com",
+	site: "https://momentum-birth.com",
 	output: "static",
 	i18n: {
 		defaultLocale: "en",

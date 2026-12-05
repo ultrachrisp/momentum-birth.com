@@ -24,7 +24,7 @@ const {
 	ogImage = "/logo.svg",
 } = Astro.props;
 
-const siteUrl = Astro.site ?? new URL("https://momentum-rebirth.com");
+const siteUrl = Astro.site ?? new URL("https://momentum-birth.com");
 const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteUrl).toString();
 const ogLocale = lang === "nl" ? "nl_NL" : "en_GB";
@@ -32,7 +32,7 @@ const ogLocale = lang === "nl" ? "nl_NL" : "en_GB";
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "HealthAndBeautyBusiness",
-	name: "Momentum Birth & Rebirth",
+	name: "Momentum-Birth",
 	description,
 	url: canonicalUrl,
 	image: ogImageUrl,
@@ -55,10 +55,11 @@ const structuredData = {
 		"Birth Preparation & Coaching",
 		"Continuous Labor Support",
 		"Postpartum Care",
+		"Spinning Babies® Physiological Birth Support",
 		"Shiatsu & Pregnancy Bodywork",
 	],
 	availableLanguage: ["English"],
-	email: "mailto:contact@momentum-birth-rebirth.com",
+	email: "mailto:contact@momentum-birth.com",
 };
 ---
 
@@ -69,7 +70,8 @@ const structuredData = {
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#f4f0e8" />
+		<meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#1b1615" media="(prefers-color-scheme: dark)" />
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="sitemap" href="/sitemap.xml" />
 		<link rel="icon" type="image/svg+xml" href="/logo.svg" />
@@ -77,7 +79,7 @@ const structuredData = {
 
 		<!-- Open Graph -->
 		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="Momentum Birth & Rebirth" />
+		<meta property="og:site_name" content="Momentum-Birth" />
 		<meta property="og:locale" content={ogLocale} />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:title" content={title} />

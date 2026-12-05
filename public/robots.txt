@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://momentum-rebirth.com/sitemap.xml
+Sitemap: https://momentum-birth.com/sitemap.xml

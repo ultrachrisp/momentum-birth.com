@@ -47,7 +47,7 @@
 
 .band--sanctuary {
 	background: linear-gradient(
-		140deg,
+		180deg,
 		var(--surface-sanctuary) 0%,
 		var(--surface-sanctuary-end) 100%
 	);

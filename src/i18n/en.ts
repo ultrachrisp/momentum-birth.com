@@ -2,12 +2,12 @@ import type { SiteContent } from "./types";
 
 export const en: SiteContent = {
 	meta: {
-		title: "Momentum Birth & Rebirth | Doula Support in Amsterdam & Almere",
+		title: "Momentum-Birth | Doula Support in Amsterdam & Almere",
 		description:
-			"Warm, continuous doula care and Shiatsu perinatal bodywork in Amsterdam, Almere, and the Amsterdam metropolitan area. Supporting you through pregnancy, labor, and the fourth trimester.",
+			"Warm, continuous doula care, Spinning Babies® support, and Shiatsu perinatal bodywork in Amsterdam, Almere, and the Amsterdam metropolitan area.",
 	},
 	brand: {
-		name: "Momentum Birth & Rebirth",
+		name: "Momentum-Birth",
 		tagline: "Doula Care & Perinatal Bodywork",
 	},
 	nav: {
@@ -28,9 +28,8 @@ export const en: SiteContent = {
 			"Childbirth is a profound transition—and you were never meant to navigate it feeling rushed or alone. I offer warm, continuous doula companionship and gentle Shiatsu bodywork so you feel grounded, informed, and deeply supported on your own terms.",
 		primaryCta: "Book a Free 45-Min Chat",
 		secondaryCta: "Walk Through the Journey",
-		locationNote:
-			"In-person care across Amsterdam, Almere & the Amsterdam metropolitan area • Virtual prep worldwide",
-		portraitAlt: "Portrait of Tiffany, Certified Doula and Perinatal Bodyworker in Amsterdam",
+		reassuranceNote: "In-person & virtual birth support • Complimentary 45-minute discovery chat",
+		portraitAlt: "Portrait of Tiffany, Certified Doula and Perinatal Bodyworker",
 		portraitCaption: "Tiffany — Certified Doula & Shiatsu Bodyworker",
 	},
 	dutchCare: {
@@ -42,12 +41,12 @@ export const en: SiteContent = {
 			{
 				eyebrow: "Continuity",
 				title: "One familiar face from first wave to first hold",
-				body: "Whether you give birth at home, poliklinisch, or in hospital across Amsterdam or Almere, I stay beside you through every shift change—knowing your story, your hopes, and what helps you soften.",
+				body: "Whether you give birth at home, poliklinisch, or in hospital, I stay beside you through every shift change—knowing your story, your hopes, and what helps you soften.",
 			},
 			{
 				eyebrow: "Embodied Relief",
 				title: "Grounded touch & Shiatsu bodywork",
-				body: "Drawing on years of Shiatsu and pregnancy massage, I use rhythmic breath, counter-pressure, and acupressure points to ease physical intensity and calm your nervous system.",
+				body: "Drawing on years of Shiatsu, pregnancy massage, and Spinning Babies® techniques, I use rhythmic breath, counter-pressure, and gentle movement to ease intensity and calm your nervous system.",
 			},
 			{
 				eyebrow: "Partnership",
@@ -69,14 +68,14 @@ export const en: SiteContent = {
 				lead: "Quiet the noise and replace uncertainty with calm, practical trust in your body and your choices.",
 				paragraphs: [
 					"Pregnancy often brings a mix of wonder and late-night questions—especially if you are preparing for your first birth or navigating the Dutch maternity system far from family. Together, we take unhurried time to explore how physiological birth works, unpack any fears, and map out preferences that feel genuinely yours.",
-					"We also practice breathing, biomechanics, and hands-on comfort measures with your birth partner so you both walk toward your due date feeling connected and prepared—whatever path labor takes.",
+					"We also practice breathing, Spinning Babies® biomechanics, and hands-on comfort measures with your birth partner so you both walk toward your due date feeling connected and prepared—whatever path labor takes.",
 				],
 				detailsSummary: "What is practically included in prenatal care",
 				inclusions: [
 					"2–3 unhurried prenatal sessions (90 minutes each, in your home or online)",
 					"Personalised birth mapping & preference exploration",
 					"Guidance on Dutch birth settings (home, poliklinisch, hospital) and Kraamzorg",
-					"Partner coaching with practical counter-pressure & movement techniques",
+					"Partner coaching with Spinning Babies® positioning & counter-pressure techniques",
 					"Ongoing WhatsApp and phone check-ins as questions arise",
 				],
 				imageAlt:
@@ -88,14 +87,14 @@ export const en: SiteContent = {
 				title: "Held through every wave with unwavering presence",
 				lead: "From the quiet stirrings of early labor to the tender stillness of the golden hour, you are never left to wonder what comes next.",
 				paragraphs: [
-					"When labor begins, I join you as soon as you feel ready—protecting the calm of your space at home and accompanying you seamlessly if you move to a hospital in Amsterdam, Almere, or nearby.",
+					"When labor begins, I join you as soon as you feel ready—protecting the calm of your space at home and accompanying you seamlessly if you move to a hospital.",
 					"Through every surge, I offer continuous bedside anchoring: warm Shiatsu acupressure, counter-pressure, breath rhythm, gentle environment-setting, and calm reminders of your options so you can stay deeply inward while feeling safe and heard.",
 				],
 				detailsSummary: "What is practically included in labor & birth support",
 				inclusions: [
 					"24/7 on-call availability from 37 weeks until your baby arrives",
 					"Continuous, unbroken in-person support at home and/or hospital",
-					"Shiatsu acupressure, massage, positioning, and breath guidance",
+					"Shiatsu acupressure, massage, physiological positioning, and breath guidance",
 					"Gentle advocacy, calm communication, and partner reassurance",
 					"Immediate postpartum golden-hour holding & initial feeding support",
 				],
@@ -133,14 +132,22 @@ export const en: SiteContent = {
 		title: "Holding space for your transformation",
 		paragraphs: [
 			"I am deeply passionate about walking alongside growing families and see childbirth as an extraordinary rite of passage. Every expectant mother deserves the steady companionship of someone who listens without judgement, nurtures her body, and helps her trust her own voice.",
-			"When I moved to the Netherlands from South Africa, COVID arrived just two months later—inviting a quiet pause to reflect on how I wanted to spend my life. Drawn to maternal care and grounded in years of healing bodywork—including Shiatsu and pregnancy massage—I trained as a certified English-speaking doula in Amsterdam.",
-			"At my own first birth in South Africa, having a doula kept me anchored, cheered me through intense moments, and helped me feel truly seen. That experience showed me how transformative continuous care is. Today, whether you are welcoming your first baby, navigating Dutch maternity care as an expat, or preparing to meet a sibling, I am honoured to walk beside you in Amsterdam, Almere, and the surrounding area.",
+			"When I moved to the Netherlands from South Africa, COVID arrived just two months later—inviting a quiet pause to reflect on how I wanted to spend my life. Drawn to maternal care and grounded in years of healing bodywork—including Shiatsu, pregnancy massage, and Spinning Babies® physiological birth training—I became a certified English-speaking doula.",
+			"At my own first birth in South Africa, having a doula kept me anchored, cheered me through intense moments, and helped me feel truly seen. That experience showed me how transformative continuous care is. Today, whether you are welcoming your first baby, navigating Dutch maternity care as an expat, or preparing to meet a sibling, I am honoured to walk beside you.",
 		],
+		spinningBabies: {
+			label: "Certified Practitioner",
+			title: "Spinning Babies® Certified",
+			description:
+				"Trained in Spinning Babies® physiological techniques—using gentle balance, gravity, and movement to create space for baby and support smoother, more comfortable labor.",
+			linkText: "Learn about Spinning Babies®",
+			url: "https://www.spinningbabies.com/",
+		},
 		credentials: [
 			"Certified Doula (Amsterdam)",
+			"Spinning Babies® Certified",
 			"Shiatsu & Pregnancy Bodywork",
 			"English-Speaking Dutch Care Guide",
-			"Continuous Birth & Postpartum Care",
 		],
 		ctaLabel: "Meet Over a Free 45-Min Chat",
 	},
@@ -160,7 +167,7 @@ export const en: SiteContent = {
 				number: "02",
 				title: "Preparation tailored to you",
 				description:
-					"We shape prenatal sessions around your hopes, your birth partner, and the practicalities of giving birth in Amsterdam, Almere, or nearby.",
+					"We shape prenatal sessions around your hopes, your birth partner, and the practicalities of giving birth in the Netherlands.",
 			},
 			{
 				number: "03",
@@ -179,7 +186,7 @@ export const en: SiteContent = {
 			{
 				question: "Where do you offer in-person doula support?",
 				answer:
-					"I attend births and offer in-home prenatal and postpartum visits across Amsterdam, Almere, and the wider Amsterdam metropolitan area. Virtual birth preparation and coaching sessions are also available anywhere in the Netherlands and worldwide.",
+					"I attend births and offer in-home prenatal and postpartum visits across Amsterdam, Almere, and the Amsterdam metropolitan area. Virtual birth preparation and coaching sessions are also available anywhere in the Netherlands and worldwide.",
 			},
 			{
 				question: "How do you work alongside my Dutch midwife (verloskundige) and partner?",
@@ -204,14 +211,20 @@ export const en: SiteContent = {
 		description:
 			"Whether you are in your first trimester or approaching your due date, I would love to hear how you are feeling and explore how I can support you and your partner.",
 		ctaLabel: "Schedule Your Free 45-Min Chat",
-		email: "contact@momentum-birth-rebirth.com",
+		email: "contact@momentum-birth.com",
 		emailSubject: "Free 45-Min Doula Discovery Chat",
 		locationNote:
-			"Serving Amsterdam, Almere & the Amsterdam metropolitan area • Virtual birth preparation worldwide",
+			"In-person across Amsterdam, Almere & the Amsterdam metropolitan area • Virtual prep worldwide",
 	},
 	footer: {
 		summary:
-			"Warm, grounded doula care and Shiatsu perinatal bodywork in Amsterdam, Almere, and the Amsterdam metropolitan area.",
-		copyright: "Momentum Birth & Rebirth",
+			"Warm, grounded doula care, Spinning Babies® support, and Shiatsu perinatal bodywork.",
+		copyright: "Momentum-Birth",
+		themeLabel: "Appearance",
+		themeOptions: {
+			system: "Auto",
+			light: "Light",
+			dark: "Candlelight",
+		},
 	},
 };

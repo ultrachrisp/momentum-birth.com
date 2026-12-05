@@ -1,4 +1,4 @@
-#+TITLE: Momentum Birth & Rebirth — Website Rebuild Plan
+#+TITLE: Momentum-Birth (momentum-birth.com) — Website Rebuild Plan
 #+AUTHOR: Chris Pyke & Agy
 #+STARTUP: content indent
 #+TODO: TODO(t) IN-PROGRESS(i) | DONE(d) DEFERRED(l)
@@ -85,7 +85,7 @@ from the ground up as a fast, warm, semantic static website.
     combined with lightweight bespoke ~currentColor~ botanical/organic SVGs and
     soft curved section dividers (replacing the mismatched Framer template PNGs).
 
-* Implementation Roadmap [6/6]
+* Implementation Roadmap [7/7]
 
 ** DONE Phase 1: Astro Foundation & Workspace Cleanup [5/5]             :v1:
 - [X] Archive/remove Nuxt 4 scaffold (~app/~, ~nuxt.config.ts~), stray WSL
@@ -152,7 +152,19 @@ from the ground up as a fast, warm, semantic static website.
       and caching/asset budgets until all four categories score 98–100.
 - [X] Final visual & responsive walkthrough across mobile, tablet, and widescreen.
 
-* Future Iterations Backlog [0/3]
+** DONE Phase 7: Feedback Polish, Candlelight Dark Mode & CI/CD [6/6]  :v1:theme:
+- [X] Align branding, domain, and contact email to ~Momentum-Birth~ / ~momentum-birth.com~.
+- [X] Trim repetitive location mentions (single mention above the fold + FAQ/footer).
+- [X] Smooth out chapter & botanical SVGs, optically center ~<details>~ toggle
+      icons, and fix the ~ContactSection~ wave gradient seam.
+- [X] Showcase Tiffany's *Spinning Babies®* certification with trademark-compliant
+      attribution (and ready slot for an official practitioner badge asset).
+- [X] Promote *Warm Candlelight* Dark Mode to v1 (~color-scheme: light dark~,
+      zero-JS ~:has()~ footer switcher, and dark-mode WCAG 2.2 AA Axe audit).
+- [X] Add GitHub Actions CI/CD pipelines (~ci.yml~ + ~deploy.yml~ gated to
+      Cloudflare Pages) and replace ~README.md~ with ~README.org~.
+
+* Future Iterations Backlog [0/2]
 
 ** DEFERRED Iteration 2A: Dutch (~nl~) Localization                     :v2:i18n:
 - [ ] Translate ~src/i18n/en.ts~ to ~src/i18n/nl.ts~ with natural Dutch perinatal
@@ -160,14 +172,7 @@ from the ground up as a fast, warm, semantic static website.
 - [ ] Add ~src/pages/nl/index.astro~ sharing the exact same section components.
 - [ ] Enable ~hreflang~ tags and zero-JS ~EN | NL~ link toggle in header/footer.
 
-** DEFERRED Iteration 2B: Warm "Candlelight" Dark Mode                  :v2:theme:
-- [ ] Populate dark-side values in ~light-dark()~ tokens (warm espresso ~#1b1615~,
-      soft plum, parchment text) tuned for late-night reading in bed.
-- [ ] Audit contrast and SVG strokes/shadows under ~prefers-color-scheme: dark~.
-- [ ] Add optional zero-JS ~:has()~ theme radio switcher (enhanced with
-      ~localStorage~ when JS is available).
-
-** DEFERRED Iteration 2C: Progressive Booking System                    :v2:booking:
+** DEFERRED Iteration 2B: Progressive Booking System                    :v2:booking:
 - [ ] Integrate booking embed (e.g. Cal.com / Calendly) as an opt-in Astro island
       (~client:visible~) inside ~ContactSection.astro~, preserving the plain HTML
       booking link / ~mailto:~ fallback when JS is disabled.

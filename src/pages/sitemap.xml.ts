@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 
-const SITE_URL = "https://momentum-rebirth.com";
+const SITE_URL = "https://momentum-birth.com";
 
 export const GET: APIRoute = () => {
 	const lastmod = new Date().toISOString().split("T")[0];

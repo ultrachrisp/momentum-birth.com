@@ -52,7 +52,7 @@ export interface SiteContent {
 		description: string;
 		primaryCta: string;
 		secondaryCta: string;
-		locationNote: string;
+		reassuranceNote: string;
 		portraitAlt: string;
 		portraitCaption: string;
 	};
@@ -76,6 +76,13 @@ export interface SiteContent {
 		eyebrow: string;
 		title: string;
 		paragraphs: string[];
+		spinningBabies: {
+			label: string;
+			title: string;
+			description: string;
+			linkText: string;
+			url: string;
+		};
 		credentials: string[];
 		ctaLabel: string;
 	};
@@ -103,5 +110,11 @@ export interface SiteContent {
 	footer: {
 		summary: string;
 		copyright: string;
+		themeLabel: string;
+		themeOptions: {
+			system: string;
+			light: string;
+			dark: string;
+		};
 	};
 }

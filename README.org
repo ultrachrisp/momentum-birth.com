@@ -1,0 +1,68 @@
+#+TITLE: Momentum-Birth (momentum-birth.com)
+#+AUTHOR: Chris Pyke
+#+STARTUP: content
+
+Static website for *Momentum-Birth* — Tiffany's doula, Spinning Babies®, and
+Shiatsu perinatal bodywork practice serving families in Amsterdam, Almere, and
+the Amsterdam metropolitan area.
+
+* Key Features
+
+- *Zero Client-Side JavaScript (~0 KB~)*: Built with [[https://astro.build][Astro]] (~output: "static"~).
+  Navigation (native HTML ~popover~), accordions (native ~<details>~), and theme
+  switching (CSS ~:has()~ + ~light-dark()~) work 100% with JavaScript disabled.
+- *Mobile-First + Full-Canvas Desktop*: Thumb-friendly mobile reading flow paired
+  with a 5-track Editorial Breakout Grid on widescreen displays.
+- *Light & Warm Candlelight Dark Mode*: Respects ~prefers-color-scheme~ automatically
+  and includes a zero-JS manual switcher (~Auto / Light / Candlelight~) in the footer.
+- *Performance & Privacy*: Self-hosted variable fonts (~Lora~ & ~Plus Jakarta Sans~),
+  build-time ~AVIF~/~WebP~ image optimization via Sharp, and zero third-party trackers.
+- *Quality Gates*: Automated Playwright zero-JS tests, WCAG 2.2 AA Axe-core audits
+  (light & dark modes), and Lighthouse CI assertions (~>= 98~ across all categories).
+
+* Local Development
+
+| Command            | Action                                                       |
+|--------------------+--------------------------------------------------------------|
+| ~npm install~      | Install dependencies                                         |
+| ~npm run dev~      | Start local Astro dev server (~http://localhost:4321~)       |
+| ~npm run build~    | Build static site to ~./dist/~                               |
+| ~npm run preview~  | Preview the built static site locally                        |
+| ~npm run check~    | Run Astro & TypeScript diagnostics                           |
+| ~npm run lint~     | Run ESLint (TypeScript + Astro)                              |
+| ~npm run test:e2e~ | Run Playwright zero-JS & WCAG 2.2 AA Axe tests (light/dark)  |
+| ~npm run test:lh~  | Run Lighthouse CI audit against ~./dist/~                    |
+
+** First-Time Browser Setup (Linux / WSL)
+#+begin_src bash
+npx playwright install chromium
+sudo npx playwright install-deps chromium
+#+end_src
+
+* CI/CD & Cloudflare Pages Deployment
+
+GitHub Actions workflows live in ~.github/workflows/~:
+
+- ~ci.yml~: Runs ~check~, ~lint~, ~build~, ~test:e2e~, and ~test:lh~ on pull requests
+  and feature branches.
+- ~deploy.yml~: Runs the full verification gate on pushes to ~main~ and deploys
+  the verified ~./dist/~ artifact to *Cloudflare Pages* only if every check passes.
+
+** Required GitHub Repository Secrets
+Configure these under *Settings → Secrets and variables → Actions*:
+
+| Secret                  | Purpose                                                              |
+|-------------------------+----------------------------------------------------------------------|
+| ~CLOUDFLARE_API_TOKEN~  | Cloudflare API token with *Cloudflare Pages: Edit* permission        |
+| ~CLOUDFLARE_ACCOUNT_ID~ | Your Cloudflare Account ID (found in the Cloudflare dashboard URL)   |
+
+#+begin_quote
+Ensure a Cloudflare Pages project named ~momentum-birth~ exists (or update
+~--project-name~ in ~.github/workflows/deploy.yml~ to match your project name).
+#+end_quote
+
+* Project Roadmap & Credits
+
+- Architecture decisions, completed phases, and v2 backlog (Dutch ~nl~ localization
+  and progressive booking) are tracked in [[file:PLAN.org][PLAN.org]].
+- Image and font attributions are documented in [[file:CREDITS.md][CREDITS.md]].
