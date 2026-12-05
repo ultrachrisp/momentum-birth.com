@@ -1,0 +1,173 @@
+#+TITLE: Momentum Birth & Rebirth — Website Rebuild Plan
+#+AUTHOR: Chris Pyke & Agy
+#+STARTUP: content indent
+#+TODO: TODO(t) IN-PROGRESS(i) | DONE(d) DEFERRED(l)
+
+* Project Vision & Principles
+
+Rebuild *Momentum Birth & Rebirth* (Tiffany's doula & perinatal bodywork practice)
+from the ground up as a fast, warm, semantic static website.
+
+- *Tone & Narrative*: Grounded, calm, and empathetic. Frame Tiffany's services
+  around what the expectant mother experiences across her birthing journey—not
+  as a transactional package menu.
+- *Service Area*: In-person support focused on *Amsterdam, Almere, and the wider
+  Randstad*, with virtual birth preparation available across the Netherlands and
+  worldwide.
+- *Zero-JS Core*: 100% of navigation, disclosures, layout, and contact flows must
+  work with JavaScript disabled (~0 KB~ client JS shipped in v1). JavaScript is
+  reserved strictly for future progressive enhancements (e.g. booking widget).
+- *Mobile-First + Full-Canvas Desktop*: Thumb-friendly, single-column ease on
+  mobile; expansive 5-track editorial "breakout" grid on desktop that uses the
+  full viewport for photography, arches, and surface bands while keeping reading
+  copy centered (~60–68ch~).
+- *Quality Targets*: Google Lighthouse 98–100 across Performance, Accessibility,
+  Best Practices, and SEO; WCAG 2.2 AA contrast; GDPR-clean (self-hosted fonts,
+  zero third-party trackers).
+
+* Architecture & Technical Decisions
+
+| Concern            | Choice                                      | Rationale                                                                 |
+|--------------------+---------------------------------------------+---------------------------------------------------------------------------|
+| Static Generator   | *Astro* (~output: 'static'~)                | Ships ~0 KB~ JS by default; component authoring; built-in i18n & islands. |
+| Image Pipeline     | ~astro:assets~ (~Sharp~)                    | Compresses ~Designer.png~ (2.6 MB) & photos to responsive ~AVIF~/~WebP~.  |
+| Typography         | Self-hosted variable ~.woff2~ fonts         | ~Lora~ (headings) + ~Plus Jakarta Sans~ (body); zero Google CDN requests. |
+| Mobile Navigation  | Native HTML ~popover~ API                   | Works with JS disabled; built-in Escape-key & light-dismiss a11y.         |
+| Accordions         | Native ~<details>~ + CSS ~::details-content~ | Zero-JS expandable package inclusions and FAQ items.                      |
+| Styling & Theming  | Scoped CSS + Semantic ~light-dark()~ tokens | Low dependencies; sets up v2 "Warm Candlelight" dark mode cleanly.        |
+| Localization Prep  | Typed dictionary (~src/i18n/en.ts~)         | Keeps copy decoupled from markup; ~prefixDefaultLocale: false~ (~/'~ + ~/nl/~). |
+| Verification       | Playwright (~javaScriptEnabled: false~) + Axe + LHCI | Proves zero-JS parity, a11y compliance, and Lighthouse scores via CLI. |
+
+* Content & Visual Direction
+
+** Page Narrative Flow (Single-Page v1)
+1. *Skip Link & Sticky Header*: Brand mark (~logo.svg~), calm section anchors,
+   primary *"Book a Free Chat"* pill CTA, and native ~popover~ mobile drawer.
+2. *Editorial Hero*: Warm reassurance headline grounded in Amsterdam, Almere &
+   the Randstad; arch-framed ~<Picture />~ portrait of Tiffany (~Designer.png~)
+   paired with subtle botanical/organic SVG framing across the wide grid.
+3. *Alongside Your Dutch Care Team*: Empathetic bridge explaining how a doula
+   complements Dutch ~verloskundigen~ (midwives), home or hospital
+   (~poliklinisch~ / clinical) birth, and ~kraamzorg~—offering one continuous,
+   English-speaking anchor for both mother and birth partner.
+4. *Three Chapters of Your Journey* (Breakout sticky-visual layout on desktop):
+   - *Chapter I — Preparing in Confidence (Prenatal)*: Releasing fear, birth
+     mapping, biomechanics, partner coaching, navigating Dutch birth settings.
+   - *Chapter II — Held Through Every Wave (Labor & Birth)*: 24/7 on-call from
+     37 weeks in Amsterdam/Almere/Randstad, continuous presence, Shiatsu
+     acupressure & massage, protecting your birth space, golden-hour care.
+   - *Chapter III — Nurturing the Rebirth (Fourth Trimester)*: Nourishing home
+     visits, birth story debriefing, restorative Shiatsu bodywork & warming
+     postpartum care, gentle newborn transition.
+   - /Each chapter keeps the main prose emotional and tucks session counts and
+     practical deliverables inside a native ~<details>~ disclosure./
+5. *Meet Tiffany*: Personal journey from South Africa to Amsterdam, firsthand
+   experience of doula support, and certified Doula + Shiatsu bodywork pillars.
+6. *How We Begin & Honest FAQ*: Simple 3-step path (*Free 45-min chat → Tailored
+   preparation → Continuous care*) + ~<details>~ FAQ (partners, midwives,
+   medicated/belly births, Dutch ~aanvullende verzekering~ reimbursement tips).
+7. *Gentle Invitation & Footer*: Full-bleed warm sanctuary banner with ~mailto:~
+   CTA (plus progressive-enhancement slot for v2 booking), Randstad service area
+   summary, and accessible footer.
+
+** Palette & Asset Strategy
+- *Palette* (harmonized with ~Designer.png~ & ~logo.svg~):
+  - Surfaces: Warm oatmeal (~#f4f0e8~), soft linen (~#eae3d5~), alabaster card (~#faf8f4~).
+  - Accents: Deep plum (~#5b2655~), warm amber/ochre from logo (~#bc8034~),
+    muted terracotta (~#94432c~), and calm sage-eucalyptus (~#4d6863~) echoed
+    from Tiffany's portrait background.
+  - Text: Deep espresso (~#241f21~) and warm charcoal (~#544e50~) meeting WCAG AA+.
+- *Imagery*:
+  - Primary portrait: ~public/Designer.png~ moved to ~src/assets/images/tiffany-portrait.png~
+    for build-time ~AVIF~/~WebP~ generation.
+  - Supporting visuals: Curated CC0/royalty-free natural-light perinatal
+    photography (stored locally in ~src/assets/images/~ with credits logged)
+    combined with lightweight bespoke ~currentColor~ botanical/organic SVGs and
+    soft curved section dividers (replacing the mismatched Framer template PNGs).
+
+* Implementation Roadmap [0/6]
+
+** TODO Phase 1: Astro Foundation & Workspace Cleanup [0/5]             :v1:
+- [ ] Archive/remove Nuxt 4 scaffold (~app/~, ~nuxt.config.ts~), stray WSL
+      ~:Zone.Identifier~ files, and unused Framer template dump if no longer needed.
+- [ ] Initialize lean Astro static configuration (~astro.config.mjs~, ~tsconfig.json~,
+      ~package.json~) with ~sharp~ image service and static ~i18n~ (~en~ default, ~nl~ ready).
+- [ ] Add self-hosted variable font packages/files (~Lora~ & ~Plus Jakarta Sans~)
+      with ~font-display: swap~ preloads.
+- [ ] Set up linting & formatting scripts (~astro check~, ~eslint~) with minimal deps.
+- [ ] Verify clean ~npm run build~ producing ~0 KB~ client JS in ~dist/~.
+
+** TODO Phase 2: Design Tokens & Editorial Breakout Grid [0/4]          :v1:
+- [ ] Create ~src/styles/reset.css~ and ~src/styles/tokens.css~ with two-tier CSS
+      custom properties (primitives + ~light-dark()~ semantic surface/text tokens),
+      fluid ~clamp()~ typography, radii, and warm ambient shadows.
+- [ ] Build ~src/styles/layout.css~ implementing the 5-track Editorial Breakout
+      Grid (~[full]~, ~[wide]~, ~[content]~) using CSS logical properties.
+- [ ] Style core zero-JS interactive primitives: buttons, arch frames, ~popover~
+      drawer transitions, and smooth ~<details>~ accordions (~::details-content~).
+- [ ] Build base ~MainLayout.astro~ with semantic landmarks, skip-to-content link,
+      localized ~<head>~ metadata, and OpenGraph / ~LocalBusiness~ JSON-LD schema
+      targeting Doula services in Amsterdam, Almere & the Randstad.
+
+** TODO Phase 3: Visual Assets & Photography Curation [0/4]             :v1:
+- [ ] Move ~public/Designer.png~ to ~src/assets/images/tiffany-portrait.png~ and
+      clean up ~public/logo.svg~ & ~favicon~ assets.
+- [ ] Source 3–4 warm, high-resolution CC0 perinatal photographs (prenatal
+      connection, supportive labor touch, peaceful fourth-trimester newborn care)
+      into ~src/assets/images/~ and record attributions in ~CREDITS.md~.
+- [ ] Craft lightweight, theme-adaptive inline SVG accents (botanical sprigs,
+      organic section wave/arch dividers, and refined chapter icons).
+- [ ] Verify responsive ~<Picture />~ ~AVIF~/~WebP~ output sizes and zero CLS.
+
+** TODO Phase 4: Core Sections & Journey-Led Copy (~en~) [0/7]          :v1:
+- [ ] Author structured English copy in ~src/i18n/en.ts~ grounded in the mother's
+      journey and tailored to Amsterdam, Almere & Randstad families.
+- [ ] Build ~SiteHeader.astro~: sticky glassmorphic bar, desktop anchor nav, CTA,
+      and zero-JS ~popover~ mobile menu.
+- [ ] Build ~HeroSection.astro~: full-bleed warm canvas, centered/asymmetric copy,
+      and arch-framed ~tiffany-portrait.png~ with ~fetchpriority="high"~.
+- [ ] Build ~DutchCareContext.astro~: reassuring section explaining how Tiffany
+      bridges ~verloskundige~, home/hospital birth, partner support, and ~kraamzorg~.
+- [ ] Build ~BirthJourney.astro~: 3 chronological chapters (Prenatal, Labor,
+      Postpartum) with desktop sticky imagery and native ~<details>~ inclusions.
+- [ ] Build ~AboutTiffany.astro~ & ~ProcessAndFaq.astro~: Tiffany's story,
+      credentials, 3-step process, emotional pull-quote, and ~<details>~ FAQ.
+- [ ] Build ~ContactSection.astro~ & ~SiteFooter.astro~: full-bleed plum/earth
+      invitation banner (~mailto:~ + future booking slot) and semantic footer.
+
+** TODO Phase 5: Progressive CSS Polish & SEO Readiness [0/3]           :v1:
+- [ ] Add subtle CSS-only hover states and scroll-driven reveals guarded by
+      ~@supports (animation-timeline: view())~ and ~prefers-reduced-motion~.
+- [ ] Add clean ~@media print~ stylesheet (helpful for parents printing birth
+      support info) and static ~robots.txt~ + ~sitemap-index.xml~.
+- [ ] Review copy length resilience and flexible pill/grid sizing ahead of Dutch
+      compound words.
+
+** TODO Phase 6: Zero-JS, Accessibility & Lighthouse Verification [0/4] :v1:a11y:
+- [ ] Configure Playwright test suite running explicitly with
+      ~javaScriptEnabled: false~ across mobile (~390x844~) and desktop (~1440x900~).
+- [ ] Test keyboard navigation, ~popover~ mobile menu, ~<details>~ disclosures,
+      anchor links, and run ~@axe-core/playwright~ zero-violation assertions.
+- [ ] Configure Lighthouse CI (~npm run test:lh~) and tune LCP, CLS, contrast,
+      and caching/asset budgets until all four categories score 98–100.
+- [ ] Final visual & responsive walkthrough across mobile, tablet, and widescreen.
+
+* Future Iterations Backlog [0/3]
+
+** DEFERRED Iteration 2A: Dutch (~nl~) Localization                     :v2:i18n:
+- [ ] Translate ~src/i18n/en.ts~ to ~src/i18n/nl.ts~ with natural Dutch perinatal
+      terminology (~geboortecoach / doula~, ~kraamtijd~, ~kennismakingsgesprek~).
+- [ ] Add ~src/pages/nl/index.astro~ sharing the exact same section components.
+- [ ] Enable ~hreflang~ tags and zero-JS ~EN | NL~ link toggle in header/footer.
+
+** DEFERRED Iteration 2B: Warm "Candlelight" Dark Mode                  :v2:theme:
+- [ ] Populate dark-side values in ~light-dark()~ tokens (warm espresso ~#1b1615~,
+      soft plum, parchment text) tuned for late-night reading in bed.
+- [ ] Audit contrast and SVG strokes/shadows under ~prefers-color-scheme: dark~.
+- [ ] Add optional zero-JS ~:has()~ theme radio switcher (enhanced with
+      ~localStorage~ when JS is available).
+
+** DEFERRED Iteration 2C: Progressive Booking System                    :v2:booking:
+- [ ] Integrate booking embed (e.g. Cal.com / Calendly) as an opt-in Astro island
+      (~client:visible~) inside ~ContactSection.astro~, preserving the plain HTML
+      booking link / ~mailto:~ fallback when JS is disabled.
