@@ -20,12 +20,13 @@ npm-debug.log*
 Thumbs.db
 *:Zone.Identifier
 
-# Editor backups & IDE files
+# Editor backups, IDE & local agent files
 *~
 #*#
 .#*
 .fleet/
 .idea/
+.agent-shell/
 
 # Local environment files
 .env
