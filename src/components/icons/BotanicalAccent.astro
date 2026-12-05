@@ -1,0 +1,56 @@
+---
+interface Props {
+	variant?: "sprig" | "arc";
+	class?: string;
+}
+
+const { variant = "sprig", class: className = "" } = Astro.props;
+---
+
+{
+	variant === "sprig" && (
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="0 0 120 180"
+			width="120"
+			height="180"
+			class={className}
+			aria-hidden="true"
+			focusable="false"
+		>
+			<g
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.35"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			>
+				<path d="M58 172 C56 128, 60 80, 68 16" />
+				<path d="M59 138 C36 130, 20 112, 16 94 C34 98, 50 112, 59 132" />
+				<path d="M60 114 C82 104, 98 86, 102 68 C84 74, 68 88, 60 108" />
+				<path d="M62 86 C42 76, 28 58, 24 40 C42 46, 56 60, 62 78" />
+				<path d="M65 56 C82 48, 96 34, 100 18 C84 24, 72 36, 65 50" />
+				<path d="M68 28 C58 18, 56 8, 64 4 C72 10, 74 20, 68 28" />
+			</g>
+		</svg>
+	)
+}
+
+{
+	variant === "arc" && (
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="0 0 320 40"
+			width="320"
+			height="40"
+			class={className}
+			aria-hidden="true"
+			focusable="false"
+		>
+			<g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round">
+				<path d="M8 20 Q 160 4, 312 20" opacity="0.55" />
+				<circle cx="160" cy="12" r="3" fill="currentColor" stroke="none" />
+			</g>
+		</svg>
+	)
+}

@@ -1,7 +1,14 @@
 ---
-import { Picture } from "astro:assets";
 import MainLayout from "@/layouts/MainLayout.astro";
+import ResponsivePhoto from "@/components/ResponsivePhoto.astro";
+import ChapterIcon from "@/components/icons/ChapterIcon.astro";
+import BotanicalAccent from "@/components/icons/BotanicalAccent.astro";
+import SectionWave from "@/components/icons/SectionWave.astro";
+
 import tiffanyPortrait from "@/assets/images/tiffany-portrait.png";
+import chapterPrenatal from "@/assets/images/chapter-prenatal.jpg";
+import chapterLabor from "@/assets/images/chapter-labor.jpg";
+import chapterPostpartum from "@/assets/images/chapter-postpartum.jpg";
 ---
 
 <MainLayout
@@ -16,44 +23,42 @@ import tiffanyPortrait from "@/assets/images/tiffany-portrait.png";
 					Warm, steady support for your birthing journey
 				</h1>
 				<p class="prose">
-					Phase 2 layout &amp; token scaffold — centered reading measure, full-bleed surface bands,
-					and zero-JS interactive primitives verified.
+					Phase 3 visual assets &amp; image pipeline verification — portrait, chapter editorial
+					photography, and theme-adaptive inline SVGs.
 				</p>
-				<div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
-					<a class="btn btn--primary" href="#contact">Book a Free Chat</a>
-					<a class="btn btn--outline" href="#journey">Explore Support</a>
+				<div style="display: flex; align-items: center; gap: var(--space-sm); color: var(--text-accent-sage);">
+					<ChapterIcon name="prenatal" size={36} />
+					<ChapterIcon name="labor" size={36} />
+					<ChapterIcon name="postpartum" size={36} />
+					<BotanicalAccent variant="arc" />
 				</div>
 			</div>
 
 			<div class="arch-frame">
-				<Picture
+				<ResponsivePhoto
 					src={tiffanyPortrait}
-					formats={["avif", "webp"]}
-					fallbackFormat="webp"
+					alt="Portrait of Tiffany, Certified Doula and Perinatal Bodyworker"
 					widths={[400, 640, 800]}
 					sizes="(max-width: 56rem) 88vw, 400px"
-					alt="Portrait of Tiffany, Certified Doula and Perinatal Bodyworker"
-					loading="eager"
-					fetchpriority="high"
+					eager
 				/>
 			</div>
 		</div>
 	</section>
 
-	<section id="journey" class="editorial-grid band band--subtle">
-		<div class="stack">
-			<span class="eyebrow eyebrow--plum">Zero-JS Disclosure Check</span>
-			<h2 style="font-size: var(--text-2xl);">Centered reading track (~65ch)</h2>
-			<details class="disclosure">
-				<summary class="disclosure__summary">What&rsquo;s included in Phase 2?</summary>
-				<div class="disclosure__body">
-					<p>
-						Two-tier light-dark() design tokens, 5-track Editorial Breakout Grid, native HTML
-						popover drawer styles, smooth CSS details disclosures, and semantic MainLayout with
-						LocalBusiness JSON-LD.
-					</p>
-				</div>
-			</details>
+	<SectionWave fill="var(--surface-subtle)" />
+
+	<section class="editorial-grid band band--subtle">
+		<div class="breakout-wide" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-lg);">
+			<div class="arch-frame">
+				<ResponsivePhoto src={chapterPrenatal} alt="Expectant mother resting hands on her belly in morning window light" />
+			</div>
+			<div class="arch-frame">
+				<ResponsivePhoto src={chapterLabor} alt="Doula hands gently comforting a mother's hand in warm bedside lamplight" />
+			</div>
+			<div class="arch-frame">
+				<ResponsivePhoto src={chapterPostpartum} alt="New mother peacefully cradling her sleeping newborn in soft linen" />
+			</div>
 		</div>
 	</section>
 </MainLayout>

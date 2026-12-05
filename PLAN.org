@@ -85,7 +85,7 @@ from the ground up as a fast, warm, semantic static website.
     combined with lightweight bespoke ~currentColor~ botanical/organic SVGs and
     soft curved section dividers (replacing the mismatched Framer template PNGs).
 
-* Implementation Roadmap [2/6]
+* Implementation Roadmap [3/6]
 
 ** DONE Phase 1: Astro Foundation & Workspace Cleanup [5/5]             :v1:
 - [X] Archive/remove Nuxt 4 scaffold (~app/~, ~nuxt.config.ts~), stray WSL
@@ -109,15 +109,15 @@ from the ground up as a fast, warm, semantic static website.
       localized ~<head>~ metadata, and OpenGraph / ~LocalBusiness~ JSON-LD schema
       targeting Doula services in Amsterdam, Almere & the Amsterdam metropolitan area.
 
-** TODO Phase 3: Visual Assets & Photography Curation [0/4]             :v1:
-- [ ] Move ~public/Designer.png~ to ~src/assets/images/tiffany-portrait.png~ and
+** DONE Phase 3: Visual Assets & Photography Curation [4/4]             :v1:
+- [X] Move ~public/Designer.png~ to ~src/assets/images/tiffany-portrait.png~ and
       clean up ~public/logo.svg~ & ~favicon~ assets.
-- [ ] Source 3–4 warm, high-resolution CC0 perinatal photographs (prenatal
+- [X] Source 3–4 warm, high-resolution CC0 perinatal photographs (prenatal
       connection, supportive labor touch, peaceful fourth-trimester newborn care)
       into ~src/assets/images/~ and record attributions in ~CREDITS.md~.
-- [ ] Craft lightweight, theme-adaptive inline SVG accents (botanical sprigs,
+- [X] Craft lightweight, theme-adaptive inline SVG accents (botanical sprigs,
       organic section wave/arch dividers, and refined chapter icons).
-- [ ] Verify responsive ~<Picture />~ ~AVIF~/~WebP~ output sizes and zero CLS.
+- [X] Verify responsive ~<Picture />~ ~AVIF~/~WebP~ output sizes and zero CLS.
 
 ** TODO Phase 4: Core Sections & Journey-Led Copy (~en~) [0/7]          :v1:
 - [ ] Author structured English copy in ~src/i18n/en.ts~ grounded in the mother's
