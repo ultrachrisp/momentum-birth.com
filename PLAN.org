@@ -114,7 +114,7 @@ from the ground up as a fast, warm, semantic static website.
       clean up ~public/logo.svg~ & ~favicon~ assets.
 - [X] Source 3–4 warm, high-resolution CC0 perinatal photographs (prenatal
       connection, supportive labor touch, peaceful fourth-trimester newborn care)
-      into ~src/assets/images/~ and record attributions in ~CREDITS.md~.
+      into ~src/assets/images/~ and record attributions in ~CREDITS.org~.
 - [X] Craft lightweight, theme-adaptive inline SVG accents (botanical sprigs,
       organic section wave/arch dividers, and refined chapter icons).
 - [X] Verify responsive ~<Picture />~ ~AVIF~/~WebP~ output sizes and zero CLS.

@@ -65,4 +65,4 @@ Ensure a Cloudflare Pages project named ~momentum-birth~ exists (or update
 
 - Architecture decisions, completed phases, and v2 backlog (Dutch ~nl~ localization
   and progressive booking) are tracked in [[file:PLAN.org][PLAN.org]].
-- Image and font attributions are documented in [[file:CREDITS.md][CREDITS.md]].
+- Image and font attributions are documented in [[file:CREDITS.org][CREDITS.org]].
