@@ -14,6 +14,10 @@ Built with [Astro](https://astro.build) (`output: "static"`), semantic HTML, mod
 | `npm run preview` | Preview the built static site locally |
 | `npm run check` | Run Astro & TypeScript diagnostics |
 | `npm run lint` | Run ESLint (TypeScript + Astro) |
+| `npm run test:e2e` | Run Playwright zero-JS & WCAG 2.2 AA Axe tests |
+| `npm run test:lh` | Run Lighthouse CI audit against `./dist/` |
+
+> **First-time browser setup (Linux/WSL):** Run `npx playwright install chromium` and `sudo npx playwright install-deps chromium` once to enable headless Chromium for Playwright and Lighthouse CI.
 
 ## Project Plan
 

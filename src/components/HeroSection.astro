@@ -13,8 +13,12 @@ const { hero } = Astro.props;
 
 <section id="top" class="hero editorial-grid" aria-labelledby="hero-heading">
 	<div class="hero__atmosphere breakout-full" aria-hidden="true">
-		<BotanicalAccent variant="sprig" class="hero__sprig hero__sprig--left" />
-		<BotanicalAccent variant="sprig" class="hero__sprig hero__sprig--right" />
+		<div class="hero__sprig hero__sprig--left">
+			<BotanicalAccent variant="sprig" />
+		</div>
+		<div class="hero__sprig hero__sprig--right">
+			<BotanicalAccent variant="sprig" />
+		</div>
 	</div>
 
 	<div class="hero__layout breakout-wide split-layout">

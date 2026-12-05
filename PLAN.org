@@ -85,7 +85,7 @@ from the ground up as a fast, warm, semantic static website.
     combined with lightweight bespoke ~currentColor~ botanical/organic SVGs and
     soft curved section dividers (replacing the mismatched Framer template PNGs).
 
-* Implementation Roadmap [5/6]
+* Implementation Roadmap [6/6]
 
 ** DONE Phase 1: Astro Foundation & Workspace Cleanup [5/5]             :v1:
 - [X] Archive/remove Nuxt 4 scaffold (~app/~, ~nuxt.config.ts~), stray WSL
@@ -143,14 +143,14 @@ from the ground up as a fast, warm, semantic static website.
 - [X] Review copy length resilience and flexible pill/grid sizing ahead of Dutch
       compound words.
 
-** TODO Phase 6: Zero-JS, Accessibility & Lighthouse Verification [0/4] :v1:a11y:
-- [ ] Configure Playwright test suite running explicitly with
+** DONE Phase 6: Zero-JS, Accessibility & Lighthouse Verification [4/4] :v1:a11y:
+- [X] Configure Playwright test suite running explicitly with
       ~javaScriptEnabled: false~ across mobile (~390x844~) and desktop (~1440x900~).
-- [ ] Test keyboard navigation, ~popover~ mobile menu, ~<details>~ disclosures,
+- [X] Test keyboard navigation, ~popover~ mobile menu, ~<details>~ disclosures,
       anchor links, and run ~@axe-core/playwright~ zero-violation assertions.
-- [ ] Configure Lighthouse CI (~npm run test:lh~) and tune LCP, CLS, contrast,
+- [X] Configure Lighthouse CI (~npm run test:lh~) and tune LCP, CLS, contrast,
       and caching/asset budgets until all four categories score 98–100.
-- [ ] Final visual & responsive walkthrough across mobile, tablet, and widescreen.
+- [X] Final visual & responsive walkthrough across mobile, tablet, and widescreen.
 
 * Future Iterations Backlog [0/3]
 
