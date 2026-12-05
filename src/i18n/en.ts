@@ -23,13 +23,16 @@ export const en: SiteContent = {
 	},
 	hero: {
 		eyebrow: "Amsterdam & Almere • Amsterdam Metropolitan Area",
-		headline: "A calm, steady hand beside you through pregnancy, birth, and beyond",
+		headline:
+			"A calm, steady hand beside you through pregnancy, birth, and beyond",
 		description:
 			"Childbirth is a profound transition—and you were never meant to navigate it feeling rushed or alone. I offer warm, continuous doula companionship and gentle Shiatsu bodywork so you feel grounded, informed, and deeply supported on your own terms.",
 		primaryCta: "Book a Free 45-Min Chat",
 		secondaryCta: "Walk Through the Journey",
-		reassuranceNote: "In-person & virtual birth support • Complimentary 45-minute discovery chat",
-		portraitAlt: "Portrait of Tiffany, Certified Doula and Perinatal Bodyworker",
+		reassuranceNote:
+			"In-person & virtual birth support • Complimentary 45-minute discovery chat",
+		portraitAlt:
+			"Portrait of Tiffany, Certified Doula and Perinatal Bodyworker",
 		portraitCaption: "Tiffany — Certified Doula & Shiatsu Bodyworker",
 	},
 	dutchCare: {
@@ -189,19 +192,21 @@ export const en: SiteContent = {
 					"I attend births and offer in-home prenatal and postpartum visits across Amsterdam, Almere, and the Amsterdam metropolitan area. Virtual birth preparation and coaching sessions are also available anywhere in the Netherlands and worldwide.",
 			},
 			{
-				question: "How do you work alongside my Dutch midwife (verloskundige) and partner?",
+				question:
+					"How do you work alongside my Dutch midwife (verloskundige) and partner?",
 				answer:
 					"Doula care is completely complementary to clinical care. Your midwife or OB-GYN focuses on the medical wellbeing of you and your baby, while I focus continuously on your emotional calm, physical comfort, and environment—working in warm harmony with your medical team and helping your partner feel confident and involved.",
 			},
 			{
-				question: "What if my birth plan changes or I choose pain relief or a caesarean?",
+				question:
+					"What if my birth plan changes or I choose pain relief or a caesarean?",
 				answer:
 					"My support is completely judgement-free and adapts to whatever unfolds. Whether you plan a quiet home birth, choose an epidural in hospital, or welcome your baby via a gentle caesarean, I remain by your side to keep you grounded, informed, and cared for.",
 			},
 			{
-				question: "Is doula care reimbursed by Dutch health insurance?",
+				question: "When is the best time in pregnancy to get in touch?",
 				answer:
-					"Some Dutch supplementary insurance packages (aanvullende verzekering) offer partial reimbursement for certified doula support or childbirth preparation courses. I am happy to provide clear invoices and help you check what your policy may cover.",
+					"Many families reach out during their second trimester (around 16–26 weeks), which gives us plenty of unhurried time to build trust and prepare together. That said, it is never too early—or too late—to connect; if you are further along, please reach out and we can check my availability around your due date.",
 			},
 		],
 	},
@@ -211,7 +216,7 @@ export const en: SiteContent = {
 		description:
 			"Whether you are in your first trimester or approaching your due date, I would love to hear how you are feeling and explore how I can support you and your partner.",
 		ctaLabel: "Schedule Your Free 45-Min Chat",
-		email: "contact@momentum-birth.com",
+		email: "info@momentum-birth.com",
 		emailSubject: "Free 45-Min Doula Discovery Chat",
 		locationNote:
 			"In-person across Amsterdam, Almere & the Amsterdam metropolitan area • Virtual prep worldwide",

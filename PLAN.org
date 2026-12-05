@@ -64,8 +64,8 @@ from the ground up as a fast, warm, semantic static website.
 5. *Meet Tiffany*: Personal journey from South Africa to Amsterdam, firsthand
    experience of doula support, and certified Doula + Shiatsu bodywork pillars.
 6. *How We Begin & Honest FAQ*: Simple 3-step path (*Free 45-min chat → Tailored
-   preparation → Continuous care*) + ~<details>~ FAQ (partners, midwives,
-   medicated/belly births, Dutch ~aanvullende verzekering~ reimbursement tips).
+   preparation → Continuous care*) + ~<details>~ FAQ (service area, partners,
+   midwives, medicated/belly births, and when to reach out in pregnancy).
 7. *Gentle Invitation & Footer*: Full-bleed warm sanctuary banner with ~mailto:~
    CTA (plus progressive-enhancement slot for v2 booking), Amsterdam metropolitan
    area service summary, and accessible footer.
