@@ -3,7 +3,7 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
 	testDir: "./tests",
 	fullyParallel: true,
-	workers: 4,
+	workers: process.env.CI ? 1 : undefined,
 	forbidOnly: !!process.env.CI,
 	retries: process.env.CI ? 1 : 0,
 	reporter: "list",
@@ -12,7 +12,7 @@ export default defineConfig({
 		trace: "on-first-retry",
 	},
 	webServer: {
-		command: "npm run preview -- --host 127.0.0.1 --port 4321",
+		command: "npm run preview -- --host 127.0.0.1 --port 4321 --ignore-lock",
 		url: "http://127.0.0.1:4321",
 		reuseExistingServer: !process.env.CI,
 		timeout: 30_000,
