@@ -57,7 +57,7 @@ Configure these under *Settings → Secrets and variables → Actions*:
 | ~CLOUDFLARE_ACCOUNT_ID~ | Your Cloudflare Account ID (found in the Cloudflare dashboard URL)   |
 
 #+begin_quote
-Ensure a Cloudflare Pages project named ~momentum-birth~ exists (or update
+Ensure a Cloudflare Pages project named ~momentum-birth-com~ exists (or update
 ~--project-name~ in ~.github/workflows/deploy.yml~ to match your project name).
 #+end_quote
 
