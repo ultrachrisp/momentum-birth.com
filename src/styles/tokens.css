@@ -1,0 +1,167 @@
+/* Two-tier design tokens:
+ * 1. Primitives harmonized with Tiffany's portrait (sage-eucalyptus & warm lamplight)
+ *    and the Momentum Birth & Rebirth amber logo.
+ * 2. Semantic tokens using light-dark() so v2 "Warm Candlelight" dark mode
+ *    can be enabled by switching color-scheme on :root.
+ */
+
+:root {
+	/* Automatic Light / Warm Candlelight Dark mode with zero-JS manual overrides */
+	color-scheme: light dark;
+
+	/* ── Tier 1: Color Primitives ─────────────────────────────────────────── */
+	/* Light warm neutrals */
+	--palette-oatmeal-50: #faf8f4;
+	--palette-oatmeal-100: #f4f0e8;
+	--palette-oatmeal-200: #eae3d5;
+	--palette-oatmeal-300: #dfd5c3;
+
+	/* Candlelight dark warm neutrals (ready for v2) */
+	--palette-espresso-950: #1b1615;
+	--palette-espresso-900: #241d1b;
+	--palette-espresso-800: #2f2623;
+	--palette-espresso-700: #3d322e;
+
+	/* Brand accents */
+	--palette-plum-900: #3e183a;
+	--palette-plum-700: #5b2655;
+	--palette-plum-800: #461c41;
+	--palette-plum-200: #d8a8d2;
+	--palette-plum-100: #f4ebf3;
+
+	--palette-amber-700: #8a591c;
+	--palette-amber-600: #bc8034;
+	--palette-amber-400: #e59d3f;
+	--palette-amber-100: #f8efe1;
+
+	--palette-sage-700: #3f5853;
+	--palette-sage-600: #4d6863;
+	--palette-sage-300: #93b5ae;
+	--palette-sage-100: #e6eeec;
+
+	--palette-terracotta-700: #94432c;
+	--palette-terracotta-300: #d98e78;
+	--palette-terracotta-100: #f6ebe7;
+
+	/* Inks */
+	--palette-ink-900: #241f21;
+	--palette-ink-700: #514b4d;
+	--palette-ink-500: #6b6466;
+	--palette-parchment-100: #f3ede4;
+	--palette-parchment-300: #cbc3b8;
+	--palette-parchment-400: #a69d92;
+	--palette-white: #ffffff;
+
+	/* ── Tier 2: Semantic Surface, Text & Border Tokens ───────────────────── */
+	--surface-page: light-dark(var(--palette-oatmeal-100), var(--palette-espresso-950));
+	--surface-subtle: light-dark(var(--palette-oatmeal-200), var(--palette-espresso-900));
+	--surface-card: light-dark(var(--palette-oatmeal-50), var(--palette-espresso-800));
+	--surface-elevated: light-dark(var(--palette-white), var(--palette-espresso-700));
+	--surface-nav: light-dark(rgb(244 240 232 / 0.88), rgb(27 22 21 / 0.88));
+	--surface-tint-plum: light-dark(var(--palette-plum-100), rgb(91 38 85 / 0.28));
+	--surface-tint-sage: light-dark(var(--palette-sage-100), rgb(77 104 99 / 0.24));
+	--surface-tint-amber: light-dark(var(--palette-amber-100), rgb(188 128 52 / 0.2));
+	--surface-sanctuary: light-dark(var(--palette-plum-700), var(--palette-plum-900));
+	--surface-sanctuary-end: light-dark(var(--palette-plum-900), #231221);
+
+	--btn-primary-bg: light-dark(var(--palette-plum-700), var(--palette-plum-200));
+	--btn-primary-hover: light-dark(#6f2f67, #e6c2e2);
+	--btn-primary-fg: light-dark(var(--palette-white), var(--palette-espresso-950));
+
+	--text-primary: light-dark(var(--palette-ink-900), var(--palette-parchment-100));
+	--text-secondary: light-dark(var(--palette-ink-700), var(--palette-parchment-300));
+	--text-muted: light-dark(var(--palette-ink-500), var(--palette-parchment-400));
+	--text-on-accent: var(--palette-white);
+	--text-on-sanctuary: var(--palette-parchment-100);
+	--text-accent-plum: light-dark(var(--palette-plum-700), var(--palette-plum-200));
+	--text-accent-sage: light-dark(var(--palette-sage-700), var(--palette-sage-300));
+	--text-accent-warm: light-dark(var(--palette-amber-700), var(--palette-amber-400));
+	--text-accent-terracotta: light-dark(var(--palette-terracotta-700), var(--palette-terracotta-300));
+
+	--accent-primary: light-dark(var(--palette-plum-700), var(--palette-plum-200));
+	--accent-primary-hover: light-dark(var(--palette-plum-800), var(--palette-plum-100));
+	--accent-sage: light-dark(var(--palette-sage-600), var(--palette-sage-300));
+	--accent-amber: light-dark(var(--palette-amber-600), var(--palette-amber-400));
+
+	--border-subtle: light-dark(rgb(122 110 92 / 0.2), rgb(243 237 228 / 0.12));
+	--border-strong: light-dark(rgb(122 110 92 / 0.36), rgb(243 237 228 / 0.24));
+	--border-accent: light-dark(rgb(91 38 85 / 0.28), rgb(216 168 210 / 0.35));
+	--border-warm: light-dark(rgb(188 128 52 / 0.4), rgb(229 157 63 / 0.42));
+
+	--focus-ring: light-dark(var(--palette-plum-700), var(--palette-amber-400));
+
+	/* ── Warm Ambient Shadows ─────────────────────────────────────────────── */
+	--shadow-soft:
+		0 1px 2px rgb(92 78 60 / 0.06),
+		0 6px 18px -4px rgb(92 78 60 / 0.1);
+	--shadow-card:
+		0 1px 2px rgb(92 78 60 / 0.08),
+		0 8px 24px -6px rgb(92 78 60 / 0.12),
+		0 20px 40px -12px rgb(92 78 60 / 0.08);
+	--shadow-elevated:
+		0 2px 6px rgb(92 78 60 / 0.1),
+		0 16px 36px -8px rgb(92 78 60 / 0.16);
+	--shadow-plum-btn:
+		0 0 0 0 light-dark(rgb(91 38 85 / 0), rgb(216 168 210 / 0)),
+		0 2px 5px -1px light-dark(rgb(91 38 85 / 0.18), rgb(0 0 0 / 0.25)),
+		0 8px 18px -6px light-dark(rgb(91 38 85 / 0.24), rgb(0 0 0 / 0.3)),
+		0 0 0 0 light-dark(rgb(188 128 52 / 0), rgb(229 157 63 / 0));
+	--shadow-plum-btn-hover:
+		0 0 0 5px light-dark(rgb(111 47 103 / 0.18), rgb(230 194 226 / 0.22)),
+		0 6px 16px -2px light-dark(rgb(91 38 85 / 0.34), rgb(216 168 210 / 0.28)),
+		0 14px 34px -4px light-dark(rgb(91 38 85 / 0.38), rgb(216 168 210 / 0.24)),
+		0 0 40px 4px light-dark(rgb(188 128 52 / 0.28), rgb(229 157 63 / 0.26));
+
+	/* ── Typography ───────────────────────────────────────────────────────── */
+	--font-serif: "Lora Variable", "Lora", Georgia, "Times New Roman", serif;
+	--font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+	--text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.82rem);
+	--text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.95rem);
+	--text-base: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+	--text-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
+	--text-xl: clamp(1.35rem, 1.2rem + 0.7vw, 1.65rem);
+	--text-2xl: clamp(1.75rem, 1.45rem + 1.3vw, 2.4rem);
+	--text-3xl: clamp(2.15rem, 1.7rem + 2vw, 3.1rem);
+	--text-display: clamp(2.4rem, 1.8rem + 2.8vw, 3.9rem);
+
+	--leading-heading: 1.18;
+	--leading-subhead: 1.35;
+	--leading-body: 1.7;
+
+	/* ── Spacing & Rhythm ─────────────────────────────────────────────────── */
+	--space-2xs: 0.375rem;
+	--space-xs: 0.75rem;
+	--space-sm: 1rem;
+	--space-md: 1.5rem;
+	--space-lg: 2.25rem;
+	--space-xl: 3.5rem;
+	--space-2xl: clamp(4rem, 7vw, 6.5rem);
+	--space-section: clamp(4.25rem, 8vw, 7.5rem);
+
+	/* ── Radii ────────────────────────────────────────────────────────────── */
+	--radius-sm: 0.75rem;
+	--radius-md: 1.125rem;
+	--radius-card: 1.5rem;
+	--radius-pill: 9999px;
+	--radius-arch: 400px 400px 16px 16px;
+
+	/* ── Layout Dimensions ────────────────────────────────────────────────── */
+	--content-max: 65ch;
+	--wide-max: 78rem;
+	--gutter: clamp(1.25rem, 4vw, 3rem);
+	--header-height: 4.75rem;
+}
+
+/* Zero-JS manual theme override via radio inputs in SiteFooter */
+:root:has(#theme-light:checked) {
+	color-scheme: light;
+}
+
+:root:has(#theme-dark:checked) {
+	color-scheme: dark;
+}
+
+:root:has(#theme-system:checked) {
+	color-scheme: light dark;
+}

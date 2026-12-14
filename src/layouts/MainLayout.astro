@@ -1,0 +1,107 @@
+---
+import "@fontsource-variable/lora";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@/styles/reset.css";
+import "@/styles/tokens.css";
+import "@/styles/layout.css";
+import "@/styles/components.css";
+import "@/styles/motion.css";
+import "@/styles/print.css";
+
+interface Props {
+	title: string;
+	description: string;
+	lang?: "en" | "nl";
+	canonicalPath?: string;
+	ogImage?: string;
+}
+
+const {
+	title,
+	description,
+	lang = "en",
+	canonicalPath = "/",
+	ogImage = "/logo.svg",
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL("https://momentum-birth.com");
+const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+const ogImageUrl = new URL(ogImage, siteUrl).toString();
+const ogLocale = lang === "nl" ? "nl_NL" : "en_GB";
+
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "HealthAndBeautyBusiness",
+	name: "Momentum-Birth",
+	description,
+	url: canonicalUrl,
+	image: ogImageUrl,
+	areaServed: [
+		{
+			"@type": "City",
+			name: "Amsterdam",
+		},
+		{
+			"@type": "City",
+			name: "Almere",
+		},
+		{
+			"@type": "AdministrativeArea",
+			name: "Amsterdam Metropolitan Area",
+		},
+	],
+	serviceType: [
+		"Doula Support",
+		"Birth Preparation & Coaching",
+		"Continuous Labor Support",
+		"Postpartum Care",
+		"Spinning Babies® Parent Education",
+		"Shiatsu Massage & Pregnancy Bodywork",
+	],
+	availableLanguage: ["English", "Dutch (B1+)"],
+	email: "mailto:info@momentum-birth.com",
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#1b1615" media="(prefers-color-scheme: dark)" />
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="sitemap" href="/sitemap.xml" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+		<!-- Open Graph -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Momentum-Birth" />
+		<meta property="og:locale" content={ogLocale} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImageUrl} />
+
+		<!-- Twitter / X -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
+
+		<!-- LocalBusiness Structured Data (Amsterdam, Almere & Amsterdam metropolitan area) -->
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+	</head>
+	<body>
+		<a class="skip-link" href="#main-content">Skip to main content</a>
+		<slot name="header" />
+		<main id="main-content" tabindex="-1">
+			<slot />
+		</main>
+		<slot name="footer" />
+	</body>
+</html>

@@ -1,6 +1,19 @@
 // @ts-check
-import withNuxt from "./.nuxt/eslint.config.mjs";
+import { defineConfig, globalIgnores } from "eslint/config";
+import eslint from "@eslint/js";
+import eslintPluginAstro from "eslint-plugin-astro";
+import tseslint from "typescript-eslint";
 
-export default withNuxt(
-	// Your custom configs here
-);
+export default defineConfig([
+	globalIgnores([
+		"dist/**",
+		".astro/**",
+		"node_modules/**",
+		"playwright-report/**",
+		"test-results/**",
+		".lighthouseci/**",
+	]),
+	eslint.configs.recommended,
+	...tseslint.configs.recommended,
+	...eslintPluginAstro.configs.recommended,
+]);

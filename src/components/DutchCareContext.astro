@@ -1,0 +1,87 @@
+---
+import type { SiteContent } from "@/i18n/types";
+import SectionWave from "@/components/icons/SectionWave.astro";
+
+interface Props {
+	dutchCare: SiteContent["dutchCare"];
+}
+
+const { dutchCare } = Astro.props;
+---
+
+<SectionWave fill="var(--surface-subtle)" />
+
+<section
+	id="dutch-care"
+	class="dutch-care editorial-grid band band--subtle"
+	aria-labelledby="dutch-care-heading"
+>
+	<div class="section-intro section-intro--centered">
+		<span class="eyebrow">{dutchCare.eyebrow}</span>
+		<h2 id="dutch-care-heading" class="dutch-care__title">{dutchCare.title}</h2>
+		<p class="dutch-care__intro">{dutchCare.intro}</p>
+	</div>
+
+	<ul class="dutch-care__grid breakout-wide">
+		{
+			dutchCare.pillars.map((pillar) => (
+				<li class="care-pillar">
+					<span class="eyebrow eyebrow--plum">{pillar.eyebrow}</span>
+					<h3 class="care-pillar__title">{pillar.title}</h3>
+					<p class="care-pillar__body">{pillar.body}</p>
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<SectionWave flip fill="var(--surface-subtle)" />
+
+<style>
+	.dutch-care {
+		border-block: 0;
+	}
+
+	.dutch-care__title {
+		font-size: var(--text-3xl);
+	}
+
+	.dutch-care__intro {
+		font-size: var(--text-lg);
+		color: var(--text-secondary);
+	}
+
+	.dutch-care__grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-md);
+		list-style: none;
+	}
+
+	@media (min-width: 52rem) {
+		.dutch-care__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-lg);
+		}
+	}
+
+	.care-pillar {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xs);
+		padding: clamp(1.5rem, 3vw, 2.25rem);
+		border-radius: var(--radius-card);
+		background-color: var(--surface-card);
+		border: 1px solid var(--border-subtle);
+		box-shadow: var(--shadow-soft);
+	}
+
+	.care-pillar__title {
+		font-size: var(--text-xl);
+		line-height: var(--leading-subhead);
+	}
+
+	.care-pillar__body {
+		color: var(--text-secondary);
+	}
+</style>

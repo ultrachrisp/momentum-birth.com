@@ -1,0 +1,52 @@
+---
+interface Props {
+	flip?: boolean;
+	fill?: string;
+	class?: string;
+}
+
+const { flip = false, fill = "var(--surface-subtle)", class: className = "" } = Astro.props;
+---
+
+<div
+	class:list={["section-wave", { "section-wave--flip": flip }, className]}
+	aria-hidden="true"
+>
+	<svg
+		xmlns="http://www.w3.org/2000/svg"
+		viewBox="0 0 1440 72"
+		preserveAspectRatio="none"
+		focusable="false"
+	>
+		<path
+			fill={fill}
+			d="M0,44 C320,84 640,4 980,38 C1180,58 1340,42 1440,26 L1440,72 L0,72 Z"
+		/>
+	</svg>
+</div>
+
+<style>
+	.section-wave {
+		display: block;
+		inline-size: 100%;
+		line-height: 0;
+		overflow: hidden;
+		pointer-events: none;
+		margin-block-end: -1px;
+	}
+
+	.section-wave--flip {
+		margin-block-end: 0;
+		margin-block-start: -1px;
+	}
+
+	.section-wave svg {
+		display: block;
+		inline-size: 100%;
+		block-size: clamp(2rem, 4.5vw, 4.25rem);
+	}
+
+	.section-wave--flip svg {
+		transform: scaleY(-1);
+	}
+</style>

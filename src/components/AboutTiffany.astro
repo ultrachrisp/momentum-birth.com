@@ -1,0 +1,200 @@
+---
+import type { SiteContent } from "@/i18n/types";
+import SectionWave from "@/components/icons/SectionWave.astro";
+import BotanicalAccent from "@/components/icons/BotanicalAccent.astro";
+
+interface Props {
+	about: SiteContent["about"];
+}
+
+const { about } = Astro.props;
+---
+
+<SectionWave fill="var(--surface-card)" />
+
+<section
+	id="about"
+	class="about editorial-grid band band--card"
+	aria-labelledby="about-heading"
+>
+	<div class="about__decor breakout-full" aria-hidden="true">
+		<div class="about__sprig">
+			<BotanicalAccent variant="sprig" />
+		</div>
+	</div>
+
+	<div class="about__content stack">
+		<span class="eyebrow">{about.eyebrow}</span>
+		<h2 id="about-heading" class="about__title">{about.title}</h2>
+
+		<div class="prose about__narrative">
+			{about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+		</div>
+
+		<!-- Spinning Babies® Certification Callout (copyright-compliant trademark attribution;
+		     if Tiffany provides an official practitioner badge from her Spinning Babies® portal,
+		     it can be placed inside .cert-card__mark below) -->
+		<aside class="cert-card" aria-label={about.spinningBabies.title}>
+			<div class="cert-card__mark" aria-hidden="true">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 36 36"
+					width="32"
+					height="32"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.6"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<circle cx="18" cy="18" r="14" opacity="0.35" />
+					<path d="M18 8 C23.5 8 28 12.5 28 18 C28 23.5 23.5 28 18 28 C14 28 10.8 25.4 10.2 21.8 C9.8 18.8 11.8 16 14.8 15.5 C17.2 15.1 19.6 16.6 20 19 C20.3 20.8 19 22.4 17.2 22.6" />
+				</svg>
+			</div>
+			<div class="cert-card__body stack stack--sm">
+				<span class="eyebrow eyebrow--plum">{about.spinningBabies.label}</span>
+				<h3 class="cert-card__title">{about.spinningBabies.title}</h3>
+				<p class="cert-card__desc">{about.spinningBabies.description}</p>
+				<a
+					class="cert-card__link"
+					href={about.spinningBabies.url}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					{about.spinningBabies.linkText} &rarr;
+				</a>
+			</div>
+		</aside>
+
+		<ul class="about__credentials" aria-label="Qualifications and areas of care">
+			{
+				about.credentials.map((credential) => (
+					<li class="pill-badge">
+						<span class="about__check" aria-hidden="true">
+							&#10003;
+						</span>
+						<span>{credential}</span>
+					</li>
+				))
+			}
+		</ul>
+
+		<div class="about__actions">
+			<a class="btn btn--primary" href="#contact">{about.ctaLabel}</a>
+		</div>
+	</div>
+</section>
+
+<SectionWave flip fill="var(--surface-card)" />
+
+<style>
+	.about {
+		position: relative;
+		overflow-x: clip;
+		border-block: 0;
+	}
+
+	.about__decor {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+
+	.about__sprig {
+		display: none;
+		position: absolute;
+		inset-inline-end: 2.5rem;
+		inset-block-start: 3rem;
+		color: var(--text-accent-sage);
+		opacity: 0.2;
+		transform: scaleX(-1);
+	}
+
+	@media (min-width: 72rem) {
+		.about__sprig {
+			display: block;
+		}
+	}
+
+	.about__content {
+		position: relative;
+		z-index: 1;
+	}
+
+	.about__title {
+		font-size: var(--text-3xl);
+	}
+
+	.about__narrative {
+		font-size: var(--text-base);
+	}
+
+	.cert-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-sm);
+		padding: clamp(1.25rem, 3vw, 1.75rem);
+		border-radius: var(--radius-md);
+		background-color: var(--surface-page);
+		border: 1px solid var(--border-accent);
+		box-shadow: var(--shadow-soft);
+	}
+
+	@media (min-width: 36rem) {
+		.cert-card {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: var(--space-md);
+		}
+	}
+
+	.cert-card__mark {
+		display: inline-grid;
+		place-items: center;
+		flex-shrink: 0;
+		inline-size: 3.5rem;
+		block-size: 3.5rem;
+		border-radius: var(--radius-pill);
+		background-color: var(--surface-tint-plum);
+		color: var(--text-accent-plum);
+	}
+
+	.cert-card__title {
+		font-size: var(--text-xl);
+		line-height: var(--leading-subhead);
+	}
+
+	.cert-card__desc {
+		font-size: var(--text-sm);
+		color: var(--text-secondary);
+	}
+
+	.cert-card__link {
+		align-self: flex-start;
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--text-accent-plum);
+		text-decoration: underline;
+	}
+
+	.cert-card__link:hover {
+		color: var(--text-accent-warm);
+	}
+
+	.about__credentials {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-xs);
+		list-style: none;
+		margin-block: var(--space-2xs);
+	}
+
+	.about__check {
+		color: var(--text-accent-plum);
+		font-weight: 700;
+	}
+
+	.about__actions {
+		margin-block-start: var(--space-2xs);
+	}
+</style>

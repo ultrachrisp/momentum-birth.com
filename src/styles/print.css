@@ -1,0 +1,72 @@
+/* Clean print stylesheet for parents printing or sharing doula support details */
+
+@media print {
+	@page {
+		margin: 1.5cm;
+	}
+
+	body {
+		background: #ffffff !important;
+		color: #1a1a1a !important;
+		font-size: 10.5pt;
+		line-height: 1.55;
+	}
+
+	.site-header,
+	.skip-link,
+	.section-wave,
+	.hero__atmosphere,
+	.about__decor,
+	.site-footer__nav,
+	.btn {
+		display: none !important;
+	}
+
+	.band,
+	.hero,
+	.site-footer {
+		padding-block: 1.25rem !important;
+		background: #ffffff !important;
+		color: #1a1a1a !important;
+		border: 0 !important;
+	}
+
+	h1,
+	h2,
+	h3,
+	.contact__title,
+	.contact__desc,
+	.contact__email,
+	.contact__location {
+		color: #111111 !important;
+	}
+
+	.care-pillar,
+	.step-card,
+	.chapter,
+	.disclosure,
+	.journey__quote {
+		box-shadow: none !important;
+		background: #ffffff !important;
+		border: 1px solid #cccccc !important;
+		break-inside: avoid;
+	}
+
+	.arch-frame {
+		max-inline-size: 12rem;
+		box-shadow: none !important;
+	}
+
+	.chapter__media {
+		position: static !important;
+	}
+
+	.disclosure::details-content {
+		content-visibility: visible !important;
+		block-size: auto !important;
+	}
+
+	.disclosure__summary::after {
+		display: none !important;
+	}
+}

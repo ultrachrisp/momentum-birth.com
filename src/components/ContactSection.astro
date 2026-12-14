@@ -1,0 +1,81 @@
+---
+import type { SiteContent } from "@/i18n/types";
+import SectionWave from "@/components/icons/SectionWave.astro";
+
+interface Props {
+	contact: SiteContent["contact"];
+}
+
+const { contact } = Astro.props;
+const mailtoHref = `mailto:${contact.email}?subject=${encodeURIComponent(contact.emailSubject)}`;
+---
+
+<SectionWave fill="var(--surface-sanctuary)" />
+
+<section
+	id="contact"
+	class="contact editorial-grid band band--sanctuary"
+	aria-labelledby="contact-heading"
+>
+	<div class="contact__inner stack">
+		<span class="eyebrow eyebrow--light">{contact.eyebrow}</span>
+		<h2 id="contact-heading" class="contact__title">{contact.title}</h2>
+		<p class="contact__desc">{contact.description}</p>
+
+		<!-- Progressive-enhancement booking slot (v2 Astro island attaches here while keeping mailto fallback) -->
+		<div class="contact__booking-slot" data-booking-slot>
+			<a class="btn btn--on-dark" href={mailtoHref}>
+				{contact.ctaLabel}
+			</a>
+			<p class="contact__email">
+				<a href={mailtoHref}>{contact.email}</a>
+			</p>
+		</div>
+
+		<p class="contact__location">{contact.locationNote}</p>
+	</div>
+</section>
+
+<style>
+	.contact {
+		text-align: center;
+	}
+
+	.contact__inner {
+		align-items: center;
+		max-inline-size: 60ch;
+		margin-inline: auto;
+	}
+
+	.contact__title {
+		font-size: var(--text-3xl);
+		color: var(--text-on-sanctuary);
+	}
+
+	.contact__desc {
+		font-size: var(--text-lg);
+		color: rgb(243 237 228 / 0.88);
+	}
+
+	.contact__booking-slot {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-xs);
+		margin-block: var(--space-2xs);
+	}
+
+	.contact__email {
+		font-size: var(--text-sm);
+		color: rgb(243 237 228 / 0.82);
+	}
+
+	.contact__email a:hover {
+		color: var(--palette-amber-400);
+	}
+
+	.contact__location {
+		font-size: var(--text-sm);
+		color: rgb(243 237 228 / 0.72);
+	}
+</style>

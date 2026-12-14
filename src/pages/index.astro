@@ -1,0 +1,25 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import HeroSection from "@/components/HeroSection.astro";
+import DutchCareContext from "@/components/DutchCareContext.astro";
+import BirthJourney from "@/components/BirthJourney.astro";
+import AboutTiffany from "@/components/AboutTiffany.astro";
+import ProcessAndFaq from "@/components/ProcessAndFaq.astro";
+import ContactSection from "@/components/ContactSection.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import { en } from "@/i18n/en";
+---
+
+<MainLayout title={en.meta.title} description={en.meta.description} lang="en" canonicalPath="/">
+	<SiteHeader slot="header" brand={en.brand} nav={en.nav} />
+
+	<HeroSection hero={en.hero} />
+	<DutchCareContext dutchCare={en.dutchCare} />
+	<BirthJourney journey={en.journey} />
+	<AboutTiffany about={en.about} />
+	<ProcessAndFaq process={en.process} faq={en.faq} />
+	<ContactSection contact={en.contact} />
+
+	<SiteFooter slot="footer" brand={en.brand} nav={en.nav} footer={en.footer} />
+</MainLayout>

@@ -1,27 +1,36 @@
 {
-  "name": "momentum-birth-rebirth-com",
+  "name": "momentum-rebirth-com",
+  "author": "Chris Pyke",
+  "license": "GPL-3.0-only",
   "type": "module",
   "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
-    "build": "nuxt build",
-    "dev": "nuxt dev -o",
-    "generate": "nuxt generate",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "test:e2e": "playwright test",
+    "test:lh": "lhci autorun"
   },
   "dependencies": {
-    "@nuxt/a11y": "^1.0.0-alpha.1",
-    "@nuxt/eslint": "^1.13.0",
-    "@nuxt/hints": "^1.0.0-alpha.6",
-    "@nuxt/image": "^2.0.0",
-    "@nuxt/test-utils": "^3.23.0",
-    "@nuxtjs/google-fonts": "^3.2.0",
-    "eslint": "^9.39.2",
-    "nuxt": "^4.3.0",
-    "typescript": "^5.9.3",
-    "vue": "^3.5.27",
-    "vue-router": "^4.6.4"
+    "@fontsource-variable/lora": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
   }
 }

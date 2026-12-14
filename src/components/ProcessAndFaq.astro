@@ -1,0 +1,121 @@
+---
+import type { SiteContent } from "@/i18n/types";
+
+interface Props {
+	process: SiteContent["process"];
+	faq: SiteContent["faq"];
+}
+
+const { process, faq } = Astro.props;
+---
+
+<section id="process" class="process editorial-grid band" aria-labelledby="process-heading">
+	<div class="section-intro section-intro--centered">
+		<span class="eyebrow eyebrow--plum">{process.eyebrow}</span>
+		<h2 id="process-heading" class="process__title">{process.title}</h2>
+		<p class="process__intro">{process.intro}</p>
+	</div>
+
+	<ol class="process__steps breakout-wide">
+		{
+			process.steps.map((step) => (
+				<li class="step-card">
+					<span class="step-card__num" aria-hidden="true">
+						{step.number}
+					</span>
+					<h3 class="step-card__title">{step.title}</h3>
+					<p class="step-card__desc">{step.description}</p>
+				</li>
+			))
+		}
+	</ol>
+</section>
+
+<section id="faq" class="faq editorial-grid band" aria-labelledby="faq-heading">
+	<div class="section-intro section-intro--centered">
+		<span class="eyebrow">{faq.eyebrow}</span>
+		<h2 id="faq-heading" class="faq__title">{faq.title}</h2>
+		<p class="faq__intro">{faq.intro}</p>
+	</div>
+
+	<div class="faq__list stack stack--sm">
+		{
+			faq.items.map((item) => (
+				<details class="disclosure" name="faq">
+					<summary class="disclosure__summary">{item.question}</summary>
+					<div class="disclosure__body">
+						<p>{item.answer}</p>
+					</div>
+				</details>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.process {
+		padding-block-end: clamp(2rem, 4vw, 3.5rem);
+	}
+
+	.process__title,
+	.faq__title {
+		font-size: var(--text-3xl);
+	}
+
+	.process__intro,
+	.faq__intro {
+		font-size: var(--text-lg);
+		color: var(--text-secondary);
+	}
+
+	.process__steps {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-md);
+		list-style: none;
+	}
+
+	@media (min-width: 52rem) {
+		.process__steps {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-lg);
+		}
+	}
+
+	.step-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xs);
+		padding: clamp(1.5rem, 3vw, 2.25rem);
+		border-radius: var(--radius-card);
+		background-color: var(--surface-card);
+		border: 1px solid var(--border-subtle);
+		box-shadow: var(--shadow-soft);
+	}
+
+	.step-card__num {
+		display: inline-grid;
+		place-items: center;
+		inline-size: 2.75rem;
+		block-size: 2.75rem;
+		border-radius: var(--radius-pill);
+		background-color: var(--surface-tint-plum);
+		color: var(--text-accent-plum);
+		font-family: var(--font-serif);
+		font-size: var(--text-base);
+		font-weight: 600;
+	}
+
+	.step-card__title {
+		font-size: var(--text-xl);
+		line-height: var(--leading-subhead);
+	}
+
+	.step-card__desc {
+		color: var(--text-secondary);
+	}
+
+	.faq {
+		padding-block-start: clamp(2rem, 4vw, 3.5rem);
+	}
+</style>
