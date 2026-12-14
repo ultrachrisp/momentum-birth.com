@@ -41,24 +41,17 @@ sudo npx playwright install-deps chromium
 
 * CI/CD & Cloudflare Pages Deployment
 
-GitHub Actions workflows live in ~.github/workflows/~:
-
-- ~ci.yml~: Runs ~check~, ~lint~, ~build~, ~test:e2e~, and ~test:lh~ on pull requests
-  and feature branches.
-- ~deploy.yml~: Runs the full verification gate on pushes to ~main~ and deploys
-  the verified ~./dist/~ artifact to *Cloudflare Pages* only if every check passes.
-
-** Required GitHub Repository Secrets
-Configure these under *Settings → Secrets and variables → Actions*:
-
-| Secret                  | Purpose                                                              |
-|-------------------------+----------------------------------------------------------------------|
-| ~CLOUDFLARE_API_TOKEN~  | Cloudflare API token with *Cloudflare Pages: Edit* permission        |
-| ~CLOUDFLARE_ACCOUNT_ID~ | Your Cloudflare Account ID (found in the Cloudflare dashboard URL)   |
+- *GitHub Actions (~.github/workflows/ci.yml~)*: Runs ~check~, ~lint~, ~build~,
+  ~test:e2e~, and ~test:lh~ on pushes, pull requests to ~main~, and manual
+  dispatch.
+- *Cloudflare Pages (Git Integration)*: Connected directly to the GitHub
+  repository in the Cloudflare dashboard (~momentum-birth-com~) with build
+  command ~npm run build~, output directory ~dist~, and production branch
+  ~main~. No Cloudflare API tokens or secrets are required in GitHub Actions.
 
 #+begin_quote
-Ensure a Cloudflare Pages project named ~momentum-birth-com~ exists (or update
-~--project-name~ in ~.github/workflows/deploy.yml~ to match your project name).
+Enable branch protection on ~main~ requiring the ~Build, Zero-JS, A11y & Lighthouse~
+check to pass before merging so every production deployment is verified first.
 #+end_quote
 
 * Project Roadmap & Credits
