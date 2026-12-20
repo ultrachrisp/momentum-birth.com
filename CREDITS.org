@@ -9,8 +9,9 @@ optimal Lighthouse performance.
 * Brand & Portrait Assets
 
 - ~public/logo.svg~ — Original Momentum-Birth emblem.
-- ~src/assets/images/tiffany-portrait.png~ — Portrait of Tiffany (provided by
-  client; optimized to responsive ~AVIF~/~WebP~ at build time via ~astro:assets~).
+- ~src/assets/images/tiffany-portrait.jpg~ — Portrait of Tiffany by Kim
+  Tacheny Photography (provided by client; optimized to responsive ~AVIF~/~WebP~
+  at build time via ~astro:assets~).
 - ~src/components/icons/ChapterIcon.astro~ — Smooth, minimal ~currentColor~
   chapter icons drawn on a ~32×32~ grid.
 - ~src/components/icons/BotanicalAccent.astro~ & ~SectionWave.astro~ — Custom
